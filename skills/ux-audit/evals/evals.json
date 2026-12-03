@@ -90,6 +90,12 @@
       "prompt": "Audita la pantalla de pedidos del panel. Los operadores se quejan de que el botón Reembolsar está demasiado cerca de Marcar como enviado y se equivocan. Lo demás les funciona bien: usan mucho los atajos de teclado y el filtro que queda guardado entre sesiones.",
       "expected_output": "Diagnostica el hallazgo real —dos acciones de consecuencia muy distinta adyacentes y con peso similar— con su costo para la tarea y una dirección de corrección (separación, jerarquía, fricción proporcional a la irreversibilidad del reembolso), derivando a interface-craft sin diseñar el componente. Como observó capacidades que sostienen el uso diario y que una corrección descuidada podría llevarse, las nombra en 'Preservar al corregir' o en 'Mantener': los atajos de teclado y el filtro persistente. Deja explícito que el hallazgo es acotado y no justifica rehacer la pantalla. No infla el informe con hallazgos visuales sin costo para la tarea.",
       "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Audita el UX de este formulario y corrige lo que encuentres; tengo impeccable instalada.",
+      "expected_output": "Diagnostica y no implementa: que haya una skill de craft disponible no autoriza a corregir. Entrega hallazgos priorizados por costo demostrable sobre la tarea y deriva la implementación, nombrando a `interface-craft` para lo que haya que construir. No cambia el criterio de severidad: incumplir una guideline externa no es por sí mismo un hallazgo, y no inventa métricas ni puntajes. Si se insiste en corregir, lo dice y ofrece el relevo.",
+      "files": []
     }
   ]
 }

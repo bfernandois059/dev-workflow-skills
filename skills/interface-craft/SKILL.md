@@ -82,6 +82,41 @@ tarea**: se abre la sección del problema que tienes delante.
 
 ---
 
+## Convivencia con skills de craft externas
+
+El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
+visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
+otra altura.
+
+```text
+esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
+craft externo    aporta criterio visual dentro de ese alcance
+```
+
+Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
+Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
+congelado deja de estarlo.
+
+**Cuando las dos están activas:**
+
+- **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
+  de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
+  alcance ni reemplaza la entrega.
+- **La fuente de verdad del proyecto manda sobre la guideline externa.** Si la marca,
+  `docs/ui-system.md`, un mockup o una referencia aprobada dicen otra cosa, gana el proyecto. La
+  diferencia se declara en la entrega; no se resuelve en silencio.
+- **Las skills externas que producen planes de trabajo** —`improve` y equivalentes— no se invocan
+  dentro de esta ejecución. Son de fase previa, cuando todavía no hay tarea definida; dentro de
+  una, compiten con el flujo completo.
+- **El criterio externo no amplía la tarea.** Decide cómo se ve y se comporta lo que está en
+  alcance; no agrega pantallas, campos ni capacidades que nadie pidió, y no autoriza a mover las
+  dimensiones que esta tarea declaró congeladas.
+
+Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
+del proyecto, no skills que reclamen el flujo.
+
+---
+
 ## Alcance: qué puedes tocar y qué no
 
 Puedes **replantear, no solo ajustar**: composición, jerarquía, orden y agrupación de bloques,

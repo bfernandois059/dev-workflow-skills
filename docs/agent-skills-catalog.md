@@ -59,15 +59,15 @@ visual-consistency
 visual-foundation
 ```
 
-## `adaptive-layout` · v0.2.0
+## `adaptive-layout` · v0.3.0
 
 Adapta una interfaz ya resuelta entre mobile, tablet y desktop conservando intención, prioridad y capacidades. Úsala cuando algo se rompe, se corta o se degrada en un tamaño concreto; cuando la versión mobile es visiblemente el desktop encogido; cuando una tabla, un sidebar, una toolbar, un formulario de varias columnas o un dashboard no caben en pantallas estrechas; cuando hay overflow horizontal, breakpoints acumulados como parches, o acciones que se escondieron con `display:none` para que algo cupiera; y cuando el punto intermedio de tablet quedó sin resolver. Dispara con "hazlo responsive", "en mobile se ve mal", "esta tabla no cabe en el teléfono", "el sidebar se come la pantalla", "se rompe en tablet", "hay scroll horizontal en toda la página". No la uses para el diseño base de una pantalla que tampoco funciona en su viewport de origen, para revisar sin implementar, para consolidar componentes repetidos ni para normalizar clases de Tailwind.
 
-## `component-architecture` · v0.2.0
+## `component-architecture` · v0.3.0
 
 Detecta cuándo una decisión visual o funcional ya resuelta debe existir una sola vez y ejecuta esa consolidación sin rediseñar. Úsala cuando el mismo patrón está implementado de varias formas distintas; cuando corregir un detalle obliga a tocar seis archivos; cuando una pantalla reimplementó localmente un componente que el producto ya tiene; cuando un componente compartido acumuló flags de páginas concretas (`isDashboard`, `showExtraBorder`); cuando hay dialogs, tablas o formularios hechos a mano sobre un proyecto que ya usa primitives; y cuando una pantalla se volvió ilegible por microcomponentes que solo reenvían props. Dispara con "esto está copiado en tres pantallas", "hagamos un componente común", "cada card se ve distinta", "ya tenemos un EmptyState", "este Card tiene diez booleanos". No la uses para decidir cómo debería verse un patrón que aún no está resuelto, para eliminar código sin uso no relacionado ni para normalizar clases de Tailwind.
 
-## `design-directions` · v0.2.0
+## `design-directions` · v0.3.0
 
 Explora caminos visuales realmente distintos antes de comprometerse con uno y construirlo. Úsala cuando la dirección visual todavía no está decidida y existen alternativas materialmente diferentes; cuando la primera idea razonable se convirtió en "la dirección" sin haber considerado otras; cuando alguien pide "opciones" y el riesgo es entregar tres versiones del mismo layout con distinto color; y cuando hay que elegir entre resolver una pantalla de forma editorial, producto-first, guiada por evidencia, orientada a comparar o centrada en la tarea. Sirve para sitios comerciales, e-commerce, dashboards, CRM, intranets y sistemas operacionales. Dispara con "exploremos opciones", "dame direcciones para este hero", "no sabemos si debería sentirse editorial o de producto", "muéstrame caminos distintos". Puede trabajar dentro de un sistema visual o de referencias aprobadas mientras siga habiendo una decisión estructural abierta. No la uses cuando ya existe un mockup o una referencia aprobada que fija suficientemente la dirección de esa pantalla, cuando la tarea es implementar la dirección elegida, cuando el problema es de detalle y no de dirección, ni para inventar una marca que no existe.
 
@@ -75,7 +75,7 @@ Explora caminos visuales realmente distintos antes de comprometerse con uno y co
 
 Ejecuta cambios de desarrollo de forma controlada y trazable en repositorios Git. Úsala obligatoriamente cuando el usuario la nombre, el repositorio la exija o la tarea implemente comportamiento, requiera Pull Request o merge, afecte varios archivos, datos, permisos, autenticación, pagos, documentos formales, dependencias, infraestructura o flujos operacionales. También cuando el cambio amplía la superficie alcanzable del producto —una tabla, un endpoint, una ruta pública, un bucket o un webhook nuevo— o depende de configuración aplicada en la consola de un servicio externo, que no aparece en el diff. Permite una ruta rápida para cambios LOW. Déjala a criterio de la IA para documentación, copy o ajustes locales triviales y reversibles. No la uses por defecto para consultas conceptuales, explicaciones, comandos aislados ni investigación o diagnóstico sin modificaciones.
 
-## `interface-craft` · v0.3.0
+## `interface-craft` · v0.4.0
 
 Diseña, rediseña e implementa una interfaz concreta —pantalla, sección, flujo o bloque— con criterio visual y dentro del alcance funcional solicitado. Úsala para construir una pantalla o sección nueva; para rehacer una que se ve genérica, plana o desordenada; para traducir un mockup o una referencia aprobada a interfaz real; para resolver jerarquía, composición, densidad, tipografía, spacing, color, estados o visualización de datos de una vista concreta; para corregir la experiencia de una vista —incluidos los hallazgos de una auditoría UX— sin perder interacciones, calidad visual ni estructura de código; y para decidir entre construir a mano o usar una librería de gráficos, motion, tablas o primitives accesibles. Sirve tanto para sitios comerciales y e-commerce como para dashboards, intranets, CRM, sistemas internos, herramientas operacionales y paneles de administración. Dispara con "rediseña este hero", "esta pantalla se ve genérica", "todos los KPI pesan igual", "no sé dónde mirar", "agrega un gráfico de evolución", "mejora esta vista del CRM", "mejora el UX de este formulario", "aplica los hallazgos de la auditoría", "implementa esta sección". No la uses para explorar direcciones visuales todavía no decididas, para revisar sin construir, para adaptar responsive una interfaz existente, para consolidar componentes repetidos ni para normalizar clases de Tailwind.
 
@@ -87,7 +87,7 @@ MarcoZen de Proyectos audita, poda y gobierna repositorios web, e-commerce y app
 
 Diseña el blueprint técnico, funcional y de decisiones de un proyecto digital antes de implementar, o resuelve decisiones arquitectónicas específicas. Opera en modo Greenfield, Retrofit o Decision Patch. Clasifica el proyecto, recomienda el stack mínimo suficiente, resuelve arquitectura, datos, seguridad, operación y entrega bajo el principio de que la completitud de decisiones manda sobre la cantidad de documentos. Cuando el producto tiene usuarios, declara el modelo de acceso y registro como decisión explícita y auditable. No construye el producto ni inventa requisitos.
 
-## `tailwind-hygiene` · v0.2.0
+## `tailwind-hygiene` · v0.3.0
 
 Normaliza y limpia el uso de Tailwind preservando exactamente el resultado visual y funcional. Úsala cuando la misma decisión está escrita de varias formas (`p-[24px]`, `p-6`, `px-[24px] py-[24px]`); cuando conviven utilidades redundantes o contradictorias (`rounded-md rounded-lg`, `hidden flex`, `px-4 px-6`) y ya no está claro qué regla produce el resultado; cuando un `className` acumuló concatenaciones ilegibles; y cuando el theme, las CSS variables y el uso real divergieron. Dispara con "normaliza estas clases", "saca los arbitrary values", "estas clases se contradicen", "este className es ilegible". No la uses para cambiar cómo se ve algo, para arreglar responsive roto, para consolidar componentes repetidos, para crear tokens nuevos, para migrar Tailwind de versión ni para eliminar código sin uso: si el render cambia, dejó de ser higiene.
 
@@ -95,15 +95,15 @@ Normaliza y limpia el uso de Tailwind preservando exactamente el resultado visua
 
 Tech Cleanup detecta código, archivos, dependencias y assets sin uso, y produce un plan de eliminación segura clasificado por riesgo. Úsala SIEMPRE que el usuario quiera limpiar deuda técnica en un sitio, app o repositorio ya en producción o a punto de estarlo: código muerto, componentes sin uso, rutas obsoletas, imágenes/assets duplicados o sin referencias, dependencias innecesarias, scripts sin uso, tests obsoletos, configuraciones duplicadas, variables de entorno abandonadas o documentación desactualizada. Dispara con frases como "limpia el proyecto", "hay código muerto", "elimina lo que no se usa", "reduce el bundle", "poda el repo de basura técnica", "auditoría de código sin uso", "encuentra archivos huérfanos", "dependencias que no se usan" o cuando el sitio lleva tiempo en producción y ha ido acumulando desorden. No la uses para auditar orden general, ramas o gobernanza (usa marcozen) ni para definir arquitectura de un proyecto nuevo (usa project-blueprint).
 
-## `ux-audit` · v0.3.0
+## `ux-audit` · v0.4.0
 
 Auditoría profunda de experiencia sobre una interfaz real —pantalla, flujo, herramienta o producto completo— centrada en si la persona puede entender, decidir y completar su tarea. Úsala cuando el usuario pida auditar la UX, la usabilidad o un flujo; cuando algo "funciona" pero la gente se pierde, duda, comete errores o abandona; cuando un formulario, un checkout, un onboarding o un panel operacional produce fricción; cuando hay que saber dónde se pierde tiempo en una herramienta de uso diario; y antes de publicar o mostrar un flujo a un cliente. Dispara con "audita la UX", "los clientes se pierden en el checkout", "dónde estamos haciendo perder tiempo", "este formulario da problemas", "revisa este flujo completo". Es de solo lectura: diagnostica y deriva, no implementa. No la uses para revisar consistencia visual —spacing, radius, color, fidelidad al sistema— cuando eso no cambia la capacidad de completar la tarea, ni para diseñar, adaptar entre tamaños o auditar el repositorio.
 
-## `visual-consistency` · v0.2.0
+## `visual-consistency` · v0.3.0
 
 Revisa una interfaz ya renderizada y detecta las desviaciones visuales respecto de lo que este producto decidió ser. Es la revisión visual cotidiana: rápida, perceptual y de solo lectura. Úsala para mirar una pantalla y decir qué está mal; para comparar lo construido contra un mockup, una captura aprobada o `docs/ui-system.md`; para comparar varias pantallas entre sí y encontrar la que se salió del sistema; y para revisar jerarquía, composición, escala tipográfica, pesos, gaps, padding, márgenes, alineación, anchos, color, radius, bordes, sombras y densidad. Dispara con "algo se ve raro acá", "revisa esta pantalla", "esto quedó inconsistente", "compáralo con la referencia", "revisa tipografías y espacios", "¿esto está listo para mostrárselo al cliente?", "estas pantallas no parecen del mismo sistema". No la uses para construir o corregir la interfaz, para auditar en profundidad la experiencia de un usuario en una tarea, para explorar direcciones visuales no decididas ni para escribir las reglas del proyecto.
 
-## `visual-foundation` · v0.2.0
+## `visual-foundation` · v0.3.0
 
 Establece y mantiene la fuente de verdad visual operativa de un proyecto en `docs/ui-system.md`, traduciendo marca, referencias aprobadas y evidencia del código a reglas que otros agentes puedan aplicar. Úsala cuando exista marca, mockup o referencia aprobada que nadie tradujo a reglas; cuando el proyecto creció y aparecieron tamaños tipográficos arbitrarios, gaps inconsistentes, paddings sin sistema, colores casi equivalentes, containers divergentes o radius y sombras sin criterio; cuando otra tarea visual necesita un sistema que no existe; o cuando hay que actualizar el sistema visual tras una nueva referencia aprobada. Dispara con "define el sistema visual", "no hay consistencia de espaciados", "cada pantalla usa un tamaño distinto", "documenta los tokens", "actualiza el ui-system". No la uses para diseñar o rediseñar una pantalla concreta, para auditar la interfaz renderizada, ni para inventar una marca que no existe.
 
@@ -153,6 +153,10 @@ que tenga la descripción más ancha.
   todavía no hay encargo. Dentro de uno, compiten con el flujo completo.
 
 Las bibliotecas puras de componentes (`shadcn` y similares) no entran en este cálculo.
+
+La otra mitad de esta regla vive en el ejecutor: las siete skills visuales y `ux-audit` la llevan
+escrita en su propio `SKILL.md`, en `## Convivencia con skills de craft externas`. Por eso vale
+también cuando no hay encargo de por medio. El slot `Craft:` no la crea: la declara.
 
 ---
 

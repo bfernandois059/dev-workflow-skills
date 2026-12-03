@@ -460,6 +460,45 @@ se convierta en reescribir las tres.
 
 ---
 
+## La capa de craft externa
+
+El agente que ejecuta estas skills casi nunca las tiene solas. Junto a ellas suele haber skills
+externas de **criterio y oficio visual** —`impeccable` es la habitual— y skills que producen
+**planes de trabajo** —`improve` y equivalentes—. Conviven: están a otra altura.
+
+```text
+familia visual   decide el alcance, qué se preserva, qué se valida y cómo se entrega
+craft externo    aporta criterio visual dentro de ese alcance
+```
+
+El problema no es el solapamiento de temas, es la **titularidad del flujo**. Una skill externa
+cuya descripción cubre «diseñar, rediseñar, auditar y pulir interfaz» activa sobre los mismos
+pedidos que esta familia. Si nada declara la altura de cada una, las dos reclaman el proceso y
+gana la que tenga la descripción más ancha: el alcance crece, la entrega cambia de formato y lo
+que estaba congelado deja de estarlo.
+
+La regla, en las dos puntas del flujo:
+
+- **En el encargo**, el slot `Craft:` lo declara. Lo define
+  [`agent-skills-catalog.md`](agent-skills-catalog.md), que gobierna cómo un chat redacta el
+  encargo.
+- **En la ejecución**, cada `SKILL.md` lo lleva escrito, en `## Convivencia con skills de craft
+  externas`. Es la única forma de que la regla valga también para un prompt directo, sin encargo
+  de por medio.
+
+### Por qué esta regla sí se repite en cada `SKILL.md`
+
+Las diez reglas del contrato común se documentan aquí una vez porque se consultan **al resolver
+una frontera**, y para eso cada `SKILL.md` cita este archivo. Esta no: se aplica en el instante
+en que el agente decide qué skill posee la tarea, antes de leer nada. Una regla de activación no
+puede depender de ir a buscar un documento.
+
+Por la misma razón la lleva también `ux-audit`, que no pertenece a la familia visual: las mismas
+skills externas cubren «UX review», así que el pedido «audita el UX de este formulario» produce
+la misma colisión.
+
+---
+
 ## Fronteras con las skills actuales
 
 Las cinco skills no visuales del repositorio —`project-blueprint`, `engineering-workflow`,

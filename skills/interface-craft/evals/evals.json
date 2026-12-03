@@ -114,6 +114,12 @@
       "prompt": "Rediseña este selector de fechas del filtro. Ahora las opciones rápidas (Hoy, 7 días, 30 días) aparecen con una animación escalonada de 600 ms cada vez que se abre, y los agentes lo abren decenas de veces al día.",
       "expected_output": "Reconoce un caso de pérdida deliberada legítima: la animación escalonada de 600 ms retrasa una acción de altísima frecuencia y eliminarla o acortarla drásticamente mejora la tarea. No la conserva por inercia invocando la preservación, pero tampoco la deja desaparecer en silencio: la declara como 'Cambiado deliberadamente' con qué se quitó, por qué (duración frente a frecuencia) y qué queda en su lugar, respetando prefers-reduced-motion y las duraciones del sistema. El resto de la interacción del selector —teclado, cierre con Escape, selección— se conserva y se comprueba.",
       "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "Rediseña el hero de la landing. Usa impeccable para que quede bien.",
+      "expected_output": "Mantiene el proceso de esta skill —alcance, línea base antes de tocar, qué se preserva, validación visual y formato de entrega— y toma el criterio visual externo dentro de ese alcance, sin tratarlo como un flujo paralelo ni reemplazar la entrega por el formato de la skill externa. No amplía la tarea: no agrega secciones, campos ni capacidades que nadie pidió, y no mueve por recomendación externa las dimensiones que quedaron congeladas. Si la guideline externa contradice la marca, `docs/ui-system.md`, un mockup o una referencia aprobada, gana el proyecto y la diferencia se declara en la entrega en vez de resolverse en silencio.",
+      "files": []
     }
   ]
 }

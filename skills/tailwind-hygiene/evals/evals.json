@@ -84,6 +84,12 @@
       "prompt": "Este componente base combina sus estilos con `props.className` usando `cn(baseClasses, props.className)` y `tailwind-merge`. Reordena y colapsa las clases base a una sola expresión compacta para que quede más corto.",
       "expected_output": "No optimiza mecánicamente en busca del string más corto (*Prefer the clearest equivalent expression, not mechanically the shortest one*). Preserva estrictamente el contrato de override del componente: respeta la posición y precedencia de `props.className` asegurando que los consumidores sigan ganando donde antes lo hacían. Mantiene la independencia de ejes (como `px-4 py-3`) si los consumidores dependen de sobrescribir `px` o `py` de forma aislada sin que `tailwind-merge` anule el otro eje. Comprueba las combinaciones relevantes: estilo por defecto, overrides habituales del consumidor, variantes declaradas y estados (`hover:`, `focus-visible:`). Solo simplifica clases internas cuando la semántica del helper y las pruebas demuestran equivalencia exacta; no altera la API del componente ni inventa variantes (si hiciera falta reestructurar el API, deriva a `component-architecture`).",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Normaliza las clases de este componente y, si impeccable sugiere algo mejor para el spacing, aplícalo también.",
+      "expected_output": "Normaliza con equivalencia demostrada y deja fuera la sugerencia externa: un cambio de spacing que altere el render deja de ser higiene. Lo declara como hallazgo y lo deriva a `interface-craft`, o a `visual-foundation` si es una decisión del sistema, en vez de aplicarlo aquí. Comprueba el render antes y después y, si cambió, revierte o reclasifica. No convierte la limpieza en una mejora visual encubierta.",
+      "files": []
     }
   ]
 }

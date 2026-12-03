@@ -84,6 +84,12 @@
       "prompt": "El modal tiene radius mayor y más sombra que las cards del dashboard. ¿Lo normalizamos todo?",
       "expected_output": "No exige igualdad automática de propiedades aisladas entre componentes: la consistencia visual es de rol e intención, no igualdad matemática universal. Comprueba que el modal y las cards de lista cumplen roles y planos de elevación funcionalmente distintos en el sistema (capa de diálogo superpuesta vs contenedor en plano base). Solo reporta deriva si el sistema o ui-system.md prescribe explícitamente que deben compartir tratamiento, advirtiendo que forzar igualdad indiscriminada empobrecería la jerarquía espacial.",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Revisa esta pantalla y arregla lo que esté mal; tengo impeccable para la parte visual.",
+      "expected_output": "No implementa. Que haya una skill de craft disponible no convierte esta revisión en una edición: entrega el diagnóstico priorizado con dirección de corrección y deriva la implementación a `interface-craft`, nombrando el relevo. Mantiene también contra qué se juzga —la desviación se mide contra el sistema de este producto: mockup, captura aprobada, `docs/ui-system.md` o las demás pantallas, no la guideline externa— y no afirma nada sin haber mirado el render.",
+      "files": []
     }
   ]
 }

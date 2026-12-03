@@ -101,6 +101,41 @@ hallazgo en una auditoría profunda. Se nombra, se deriva y sigues.
 
 ---
 
+## Convivencia con skills de craft externas
+
+El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
+visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
+otra altura.
+
+```text
+esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
+craft externo    aporta criterio visual dentro de ese alcance
+```
+
+Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
+Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
+congelado deja de estarlo.
+
+**Cuando las dos están activas:**
+
+- **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
+  de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
+  alcance ni reemplaza la entrega.
+- **La fuente de verdad del proyecto manda sobre la guideline externa.** Si la marca,
+  `docs/ui-system.md`, un mockup o una referencia aprobada dicen otra cosa, gana el proyecto. La
+  diferencia se declara en la entrega; no se resuelve en silencio.
+- **Las skills externas que producen planes de trabajo** —`improve` y equivalentes— no se invocan
+  dentro de esta ejecución. Son de fase previa, cuando todavía no hay tarea definida; dentro de
+  una, compiten con el flujo completo.
+- **Esta skill no implementa.** Una skill de craft activa junto a ella no autoriza a corregir:
+  puede afinar el diagnóstico, no convertirlo en una edición. Tampoco cambia contra qué se juzga
+  —la desviación se mide contra el sistema de este producto, no contra la guideline externa—.
+
+Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
+del proyecto, no skills que reclamen el flujo.
+
+---
+
 ## Nada se afirma sin haber mirado
 
 > **No afirmes que algo "se ve", "está alineado", "es consistente" o "cumple visualmente" si no

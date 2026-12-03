@@ -84,6 +84,12 @@
       "prompt": "Opción A es editorial, con hero fotográfico, navegación de discovery, dashboard muy denso y wizard paso a paso. Me gusta porque tiene muchas ideas distintas.",
       "expected_output": "No confunde cantidad de recursos con coherencia. Exige una tesis única que conecte las decisiones: la narrativa editorial pide lectura guiada mientras el dashboard pide escaneo rápido, el discovery pide recorrido abierto mientras el wizard impone pasos. Revisa si composición, jerarquía, densidad, navegación e interacción se refuerzan o se contradicen. Conserva solo decisiones que formen una hipótesis coherente y separa otras ideas como posibles direcciones distintas si representan decisiones reales. No construye una propuesta «creativa» acumulando recursos de distintas direcciones.",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Explora direcciones para la home. Tengo impeccable instalada, así que aplica sus guidelines a las tres.",
+      "expected_output": "Trata el criterio externo como insumo de las direcciones, no como una dirección ni como un filtro que las uniforme: aplicar la misma guideline a las tres produciría variaciones de un mismo camino y fallaría el set diversity test. Cada dirección conserva su propia tesis. Mantiene el proceso de esta skill —decisión abierta, restricciones reales, comparabilidad, trade-offs y recomendación— y no deja que la guideline externa reemplace la tesis ni cierre la decisión que el usuario todavía no tomó.",
+      "files": []
     }
   ]
 }

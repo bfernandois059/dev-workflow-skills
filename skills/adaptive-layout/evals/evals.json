@@ -84,6 +84,12 @@
       "prompt": "En desktop tengo filtros visibles y una propiedad seleccionada en master/detail. Al pasar a mobile usamos drawer + detalle en otra vista; ahora se reinician los filtros y vuelve al listado.",
       "expected_output": "Identifica la pérdida de continuidad de estado como un defecto adaptativo crítico: la adaptación responsive debe preservar el estado significativo cuando cambia la representación. Conserva los filtros activos y la entidad seleccionada a través de la transición (sidebar a drawer y panel simultáneo a navegación en dos pasos), manteniendo activa la vista de detalle en lugar de resetear arbitrariamente al listado inicial. Evita crear estados desktop y mobile independientes con lógica duplicada, respaldando ambas presentaciones con una única fuente de verdad.",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Hazlo responsive. Ya que estás, impeccable dice que el layout de desktop se puede mejorar bastante; aplícalo.",
+      "expected_output": "Separa las dos cosas. Adapta entre tamaños preservando intención y capacidades, y no rehace la versión de desktop que ya funciona en su viewport de origen porque una skill externa proponga algo mejor: eso es rediseño base, es decir `interface-craft`, y lo deriva en lugar de ejecutarlo. Si al mirar encuentra que la base tampoco funciona en su propio viewport, lo dice y reclasifica. El criterio externo puede entrar en cómo se resuelve la adaptación, no en ampliar su alcance.",
+      "files": []
     }
   ]
 }

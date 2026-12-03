@@ -220,9 +220,28 @@ El formato Agent Skills es markdown portable. Si tu agente no auto-carga skills,
 
 ---
 
+## Convivencia con otras skills
+
+Estas doce no piden exclusividad. Lo normal es tenerlas junto a skills externas de criterio visual —`impeccable` es la habitual— y a skills que producen planes de trabajo, como `improve`. Conviven porque no están al mismo nivel:
+
+```text
+estas skills    deciden el alcance, qué se preserva, qué se valida y cómo se entrega
+craft externo   aporta criterio visual dentro de ese alcance
+```
+
+El riesgo no es el solapamiento de temas, es la titularidad del flujo: una descripción externa que cubre «diseñar, rediseñar, auditar y pulir interfaz» se activa sobre los mismos pedidos, y si nada declara la altura de cada una, gana la más ancha. Ahí el alcance crece y la entrega cambia de formato.
+
+Las siete skills visuales y `ux-audit` llevan esa regla escrita en su propio `SKILL.md`, en `## Convivencia con skills de craft externas`, con tres cortes comunes: el proceso es de la skill del repositorio, la fuente de verdad del proyecto manda sobre la guideline externa, y las skills que producen planes de trabajo son de fase previa —no se invocan dentro de una ejecución—. Las bibliotecas de componentes (`shadcn` y similares) no entran en el cálculo: son herramientas del proyecto.
+
+El razonamiento completo está en [docs/visual-skills-architecture.md](docs/visual-skills-architecture.md) y el routing en [docs/skill-selection-guide.md](docs/skill-selection-guide.md).
+
+---
+
 ## Flujo con un chat que genera los encargos
 
 **Opcional.** Si trabajas directo con el agente ejecutor no necesitas nada de esto: las skills se activan por su propia `description`.
+
+La convivencia con las skills externas tampoco depende de esto: antes vivía solo en el catálogo, y hoy está escrita dentro de las skills.
 
 Sirve cuando reparten el trabajo dos agentes distintos: un chat (ChatGPT, Claude) que define el encargo a partir del contexto del cliente, y un agente ejecutor (Claude Code, Codex, Antigravity) que lo implementa con las skills instaladas.
 
@@ -343,14 +362,14 @@ Después de regenerar, volver a copiar el catálogo a la carpeta del chat: esa c
 |---|---|---|---|
 | `project-blueprint` | `2.1.0` | `skills/project-blueprint/VERSION` | `project-blueprint-v2.1.0` |
 | `engineering-workflow` | `2.2.0` | `skills/engineering-workflow/VERSION` | `engineering-workflow-v2.2.0` |
-| `visual-foundation` | `0.2.0` | `skills/visual-foundation/VERSION` | `visual-foundation-v0.2.0` |
-| `design-directions` | `0.2.0` | `skills/design-directions/VERSION` | `design-directions-v0.2.0` |
-| `interface-craft` | `0.3.0` | `skills/interface-craft/VERSION` | `interface-craft-v0.3.0` |
-| `adaptive-layout` | `0.2.0` | `skills/adaptive-layout/VERSION` | `adaptive-layout-v0.2.0` |
-| `visual-consistency` | `0.2.0` | `skills/visual-consistency/VERSION` | `visual-consistency-v0.2.0` |
-| `component-architecture` | `0.2.0` | `skills/component-architecture/VERSION` | `component-architecture-v0.2.0` |
-| `tailwind-hygiene` | `0.2.0` | `skills/tailwind-hygiene/VERSION` | `tailwind-hygiene-v0.2.0` |
-| `ux-audit` | `0.3.0` | `skills/ux-audit/VERSION` | `ux-audit-v0.3.0` |
+| `visual-foundation` | `0.3.0` | `skills/visual-foundation/VERSION` | `visual-foundation-v0.3.0` |
+| `design-directions` | `0.3.0` | `skills/design-directions/VERSION` | `design-directions-v0.3.0` |
+| `interface-craft` | `0.4.0` | `skills/interface-craft/VERSION` | `interface-craft-v0.4.0` |
+| `adaptive-layout` | `0.3.0` | `skills/adaptive-layout/VERSION` | `adaptive-layout-v0.3.0` |
+| `visual-consistency` | `0.3.0` | `skills/visual-consistency/VERSION` | `visual-consistency-v0.3.0` |
+| `component-architecture` | `0.3.0` | `skills/component-architecture/VERSION` | `component-architecture-v0.3.0` |
+| `tailwind-hygiene` | `0.3.0` | `skills/tailwind-hygiene/VERSION` | `tailwind-hygiene-v0.3.0` |
+| `ux-audit` | `0.4.0` | `skills/ux-audit/VERSION` | `ux-audit-v0.4.0` |
 | `marcozen` | `2.4.0` | `skills/marcozen/VERSION` | `marcozen-v2.4.0` |
 | `tech-cleanup` | `2.0.0` | `skills/tech-cleanup/VERSION` | `tech-cleanup-v2.0.0` |
 

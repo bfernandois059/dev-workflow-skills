@@ -14,7 +14,7 @@ Hoy existen **doce skills**, todas independientes e instalables por separado.
 
 ---
 
-## Las tres reglas de selección
+## Las cuatro reglas de selección
 
 ### 1. No hay pipeline obligatorio
 
@@ -62,6 +62,41 @@ visual.
 
 Las skills existen para subir la calidad donde hay **una clase de problema real**, no para
 añadir proceso a cada interacción.
+
+---
+
+### 4. Las skills externas de craft no se seleccionan: acompañan
+
+El agente que ejecuta estas skills casi nunca las tiene solas. Junto a ellas suele haber skills
+externas de **criterio y oficio visual** —`impeccable` es la habitual— y skills que producen
+**planes de trabajo** —`improve` y equivalentes—. No entran en esta selección porque no están al
+mismo nivel: no compiten por ser la principal.
+
+```text
+skill de este repositorio   decide el alcance, qué se preserva, qué se valida y cómo se entrega
+craft externo               aporta criterio visual dentro de ese alcance
+```
+
+```text
+"rediseña este hero"              → interface-craft, con craft externo dentro
+"improve este dashboard"          → no es un routing: falta decidir qué cambia y por qué
+"audita el UX de este checkout"   → ux-audit; el craft externo no autoriza a corregir
+"normaliza estas clases"          → tailwind-hygiene; aquí el criterio externo no se aplica,
+                                    porque el render no cambia
+```
+
+Dos cortes:
+
+- **Las skills que producen planes de trabajo son de fase previa.** Dentro de una tarea ya
+  definida compiten con el flujo completo, así que no se invocan ahí.
+- **Las bibliotecas de componentes** —`shadcn` y similares— no entran en este cálculo: son
+  herramientas del proyecto.
+
+Cada `SKILL.md` de la familia visual y `ux-audit` llevan esta regla escrita, en
+`## Convivencia con skills de craft externas`, para que valga también cuando la skill se activa
+desde un prompt directo. El razonamiento está en
+[`visual-skills-architecture.md`](visual-skills-architecture.md); el slot `Craft:` del encargo,
+en [`agent-skills-catalog.md`](agent-skills-catalog.md).
 
 ---
 
