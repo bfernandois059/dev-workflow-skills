@@ -61,6 +61,72 @@ mitad del trabajo viviendo en una consola que no aparece en el diff.
 - `project-blueprint`: `2.1.0` → `2.2.0`
 - `marcozen`: `2.4.0` → `2.5.0`
 
+## [0.8.0] - 2026-12-03
+
+### `interface-craft`: estructura del documento en cualquier stack
+
+Los sitios quedaban visualmente impecables y con un marcado que solo un agente podía mantener:
+una card de foto y texto hecha con un `div` por nodo, sin encabezados ni párrafos; secciones que
+se rompían al mover u ocultar otra; en sitios sin Tailwind, cada elemento estilado por separado
+con valores directos y sin clases ni variables compartidas; y, cuando se pidió BEM, nombres
+coherentes pero largos porque se nombró el árbol completo. Ninguna skill le pedía al agente que
+construyera con estructura: `component-architecture` solo exigía preservar la semántica existente.
+
+La regla no podía vivir en una skill aparte: "haz el marcado semántico" nunca es la tarea, y una
+skill que no coincide con la tarea no se activa cuando hace falta. Vive donde se construye. Y no
+puede depender del stack: lo que vale para Next con Tailwind vale igual para Astro, WordPress o un
+builder visual; lo que cambia es cómo se expresa, y eso lo deciden el proyecto y las skills
+propias de la plataforma cuando existen.
+
+#### Added
+
+- `interface-craft`: sección **`## Estructura del documento`**. El contenido lleva el elemento
+  que dice qué es y la presentación usa los envoltorios que necesite, así que la regla no limita
+  la composición; encabezados por estructura y no por tamaño; cada sección se sostiene sola, y un
+  solape entre bloques se declara en un contenedor en vez de repartirse entre dos secciones;
+  anidar solo lo que el render necesita; nombres por rol en el componente y no por ruta en la
+  página, un nivel de elemento con BEM; reutilizar antes de crear.
+- `interface-craft`: subsección **`### El stack decide cómo, no qué`**. Si la plataforma tiene
+  sus propias skills, documentación o convenciones, se cargan y se siguen para el cómo; esta skill
+  no inventa reglas de una herramienta que no documenta, y lo que la herramienta no deja expresar
+  se declara.
+- `interface-craft`: nuevo eje **corrección del marcado** en la tabla de ejes —mueve elementos,
+  encabezados, anidamiento y nombres; congela el render y las interacciones.
+- `interface-craft`: la validación visual mira también la estructura —lectura sin estilos, índice
+  de encabezados, ocultar una sección— y vuelve a comparar el render después de cambiar
+  etiquetas, que traen estilos del navegador.
+- `references/craft-criteria.md`: área **Estructura y marcado**, con seis pruebas, el ejemplo de
+  la card antes y después, y señales de falla.
+- `visual-foundation`: el sistema visual puede vivir en una plataforma —builder o CMS— y no en
+  archivos; se lee con las herramientas o skills de esa plataforma y el mapeo técnico apunta a lo
+  que ella declara.
+- Cinco evals nuevos: card en HTML y CSS propio, landing en un builder con BEM, corrección del
+  marcado en Next con Tailwind sin cambiar el render, un solape editorial entre secciones que no
+  las acopla, y un sistema visual que vive dentro de un builder.
+
+#### Changed
+
+- `interface-craft`: el `description` incluye el marcado semántico en cualquier stack y los
+  disparadores "son puros div" y "corrige la semántica".
+- `docs/visual-skills-architecture.md`: las fichas de `interface-craft` y `visual-foundation`
+  recogen la estructura del documento y el sistema gestionado por una plataforma.
+- `adaptive-layout`: la estructura del documento entra en lo que se preserva siempre. Adaptar es
+  presentar el mismo marcado de otra forma: no se duplica una sección por viewport con
+  encabezados repetidos, un reordenamiento visual no contradice el orden de lectura, y la
+  adaptación no acopla secciones independientes.
+- `component-architecture`: el contrato del componente compartido conserva el marcado con
+  significado de las implementaciones que reemplaza, y el nivel de encabezado queda como decisión
+  del consumidor cuando las páginas lo usaban en niveles distintos.
+- Dos evals nuevos, uno por skill: una sección de planes adaptada a mobile sin duplicar marcado,
+  y una card de producto consolidada sin aplanarla a `div`.
+
+#### Versiones
+
+- `interface-craft`: `0.4.0` → `0.5.0`
+- `visual-foundation`: `0.3.0` → `0.4.0`
+- `adaptive-layout`: `0.3.0` → `0.4.0`
+- `component-architecture`: `0.3.0` → `0.4.0`
+
 ## [0.7.0] - 2026-12-03
 
 ### Familia visual y `ux-audit`: convivencia declarada con las skills de craft externas

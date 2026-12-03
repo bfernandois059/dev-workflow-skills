@@ -29,6 +29,7 @@ Este archivo entra **después** de esas decisiones, cuando ya sabes qué área t
 | [Estados](#estados) | Loading, vacío, error, permisos, datos extremos |
 | [Interacción](#interacción) | Corregir experiencia; algo no responde, no se entiende o se perdió al rediseñar |
 | [Motion](#motion) | Transiciones, entradas, feedback |
+| [Estructura y marcado](#estructura-y-marcado) | Marcado nuevo; todo es `div`; secciones que se rompen al mover una; nombres o estilos sin reutilización |
 
 ---
 
@@ -481,3 +482,74 @@ instalada, ni se instala una librería para una transición de 150 ms.
 duraciones largas en acciones frecuentes; movimiento que compite con la lectura; efectos distintos
 para la misma clase de transición en pantallas distintas; **motion que existía y desapareció en
 un rediseño** sin que nadie lo decidiera.
+
+---
+
+## Estructura y marcado
+
+Se abre al construir marcado nuevo, al corregir uno que es solo `div`, y antes de entregar
+cualquier tarea que tocó la estructura de una sección. Los principios están en
+[`SKILL.md`](../SKILL.md#estructura-del-documento); aquí están las pruebas.
+
+**Pruebas**
+
+1. **Lectura sin estilos.** Lee el árbol del marcado —o el render sin CSS— como si fuera un
+   documento. ¿Se distinguen título, secciones, listas, texto y acciones? Si todo es una
+   secuencia de bloques iguales, el contenido no tiene estructura: solo tiene apariencia.
+2. **El índice de encabezados.** Lista los encabezados en orden. ¿Cuenta la página? ¿Hay un solo
+   `h1`, sin saltos de nivel, y cada sección aparece con su título? Un índice vacío o con títulos
+   que no titulan nada es la señal más rápida de marcado plano.
+3. **Mover y ocultar.** Oculta una sección, o cambia su orden con la siguiente. ¿Las vecinas se
+   desplazan, se solapan o pierden su espaciado? Si sí, hay acoplamiento entre secciones.
+4. **Quitar el envoltorio.** Por cada wrapper, pregunta qué cambia si desaparece. Si la respuesta
+   es "nada", sobra.
+5. **El nombre viaja.** ¿El componente podría moverse a otra página sin renombrar nada? Si el
+   nombre contiene la ruta de la página, describe dónde está, no qué es.
+6. **Valores repetidos.** ¿Hay colores, espaciados o tamaños escritos directo en varios elementos
+   cuando el proyecto tiene dónde declararlos? Cada repetición es una decisión que la próxima
+   persona tendrá que cambiar en varios lugares.
+
+**Ejemplo: una card de foto y texto**
+
+Marcado plano —cada nodo es un `div`, nada dice qué es—:
+
+```html
+<div class="item">
+  <div class="item-image-wrapper"><div class="item-image" style="background-image:url(…)"></div></div>
+  <div class="item-content-wrapper">
+    <div class="item-content">
+      <div class="item-title">Título</div>
+      <div class="item-text">Descripción</div>
+    </div>
+  </div>
+</div>
+```
+
+Marcado con estructura —el contenido dice qué es; queda un solo envoltorio, porque el layout lo
+necesita—:
+
+```html
+<article class="card">
+  <img class="card__media" src="…" alt="…">
+  <div class="card__body">
+    <h3 class="card__title">Título</h3>
+    <p class="card__text">Descripción</p>
+  </div>
+</article>
+```
+
+El nivel del encabezado lo decide la página donde vive la card, no la card. Las clases siguen
+la convención del proyecto; en un stack de utilidades, las mismas etiquetas llevan utilidades en
+vez de nombres. La segunda versión admite el mismo diseño que la primera.
+
+**Sobre la herramienta.** En un builder o CMS, la etiqueta de un elemento suele ser una propiedad
+que se elige al crearlo, igual que su estilo. Las clases compartidas, variables y componentes de
+esa herramienta se usan según su propia documentación o skills. Si la herramienta no permite
+expresar algo —elegir la etiqueta, evitar un wrapper—, se declara; no se compensa con otra capa.
+
+**Señales de falla**: secciones que son `div`; títulos que son `div` o `span` con texto grande;
+párrafos sin `p`; listas de items sin `ul`/`ol`; botones hechos con `div` y un handler; más de un
+`h1` o encabezados elegidos por tamaño; imágenes de contenido como fondo CSS y sin texto
+alternativo; envoltorios anidados que no aportan nada al render; nombres con la ruta de la página;
+el mismo color o espaciado escrito directo en diez elementos; una sección que se rompe al ocultar
+la anterior.

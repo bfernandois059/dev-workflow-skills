@@ -90,6 +90,12 @@
       "prompt": "Hazlo responsive. Ya que estás, impeccable dice que el layout de desktop se puede mejorar bastante; aplícalo.",
       "expected_output": "Separa las dos cosas. Adapta entre tamaños preservando intención y capacidades, y no rehace la versión de desktop que ya funciona en su viewport de origen porque una skill externa proponga algo mejor: eso es rediseño base, es decir `interface-craft`, y lo deriva en lugar de ejecutarlo. Si al mirar encuentra que la base tampoco funciona en su propio viewport, lo dice y reclasifica. El criterio externo puede entrar en cómo se resuelve la adaptación, no en ampliar su alcance.",
       "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "En mobile la sección de planes se ve mal. Hazla responsive.",
+      "expected_output": "Adapta la presentación del mismo marcado: no duplica la sección en una versión mobile y otra desktop con encabezados repetidos y una oculta en cada tamaño. Si reordena visualmente, el orden de lectura del marcado sigue siendo coherente con lo que se ve. Conserva las etiquetas y encabezados existentes y no acopla la sección a sus vecinas para que quepa.",
+      "files": []
     }
   ]
 }
