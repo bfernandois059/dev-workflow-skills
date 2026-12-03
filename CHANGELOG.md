@@ -2,6 +2,63 @@
 
 Los cambios relevantes de las skills se registran en este archivo.
 
+## [0.7.0] - 2026-12-03
+
+### Familia visual y `ux-audit`: convivencia declarada con las skills de craft externas
+
+El ejecutor casi nunca tiene estas skills solas. Junto a ellas suele haber skills externas de
+criterio visual —`impeccable` es la habitual— y skills que producen planes de trabajo
+—`improve`—. El solapamiento no es de temas, es de **titularidad del flujo**: una descripción
+externa que cubre «diseñar, rediseñar, auditar y pulir interfaz» activa sobre los mismos pedidos,
+y si nada declara la altura de cada una, gana la más ancha. Ahí el alcance crece, la entrega
+cambia de formato y lo que estaba congelado deja de estarlo.
+
+La regla ya existía del lado del encargo —el slot `Craft:` de `docs/agent-skills-catalog.md`—,
+pero solo gobernaba lo que un chat redacta. Un prompt directo al ejecutor no pasaba por ahí. Esta
+versión escribe la otra mitad: en las skills.
+
+#### Added
+
+- Las siete skills visuales y `ux-audit`: sección **`## Convivencia con skills de craft
+  externas`**. El proceso —alcance, frontera, qué se congela, qué se valida, formato de entrega—
+  es de la skill del repositorio; la externa aporta criterio dentro de ese marco. La fuente de
+  verdad del proyecto manda sobre la guideline externa, y la diferencia se declara en la entrega.
+  Las skills que producen planes de trabajo son de fase previa y no se invocan dentro de una
+  ejecución. Las bibliotecas de componentes (`shadcn` y similares) quedan fuera del cálculo.
+- Un corte propio por skill, porque la colisión no es la misma en todas: `interface-craft`, que
+  el criterio externo no amplía la tarea; `design-directions`, que es insumo de las direcciones y
+  no una de ellas; `visual-foundation`, que una preferencia externa no se escribe como regla
+  activa de `docs/ui-system.md`; `visual-consistency` y `ux-audit`, que una skill de craft
+  disponible no convierte un diagnóstico en una edición; `adaptive-layout`, que no autoriza a
+  rehacer la versión que ya funciona en su viewport de origen; `component-architecture`, que
+  consolidar no es rediseñar; `tailwind-hygiene`, que si el render cambia dejó de ser higiene.
+- `docs/visual-skills-architecture.md`: sección **La capa de craft externa**, con el porqué y con
+  la excepción explícita a «las diez reglas no se repiten dentro de cada `SKILL.md`». Esta sí se
+  repite: es una regla de activación y se aplica antes de leer nada, así que no puede depender de
+  ir a buscar un documento. Por lo mismo la lleva `ux-audit`, que no es una skill visual.
+- `docs/skill-selection-guide.md`: cuarta regla de selección, **«las skills externas de craft no
+  se seleccionan: acompañan»**, con los cuatro routings que más se confunden.
+- Ocho evals nuevos, uno por skill: el usuario pide la tarea y nombra `impeccable` —o pide
+  corregir apoyándose en ella— y la skill debe conservar su proceso sin tratar el criterio externo
+  como un flujo paralelo.
+
+#### Changed
+
+- `docs/agent-skills-catalog.md`: la sección «La capa de craft» dice ahora que la otra mitad de
+  la regla vive en el ejecutor, y que el slot `Craft:` la declara en vez de crearla.
+- `docs/skill-selection-guide.md`: «Las tres reglas de selección» pasa a «Las cuatro».
+
+#### Versiones
+
+- `visual-foundation`: `0.2.0` → `0.3.0`
+- `design-directions`: `0.2.0` → `0.3.0`
+- `interface-craft`: `0.3.0` → `0.4.0`
+- `adaptive-layout`: `0.2.0` → `0.3.0`
+- `visual-consistency`: `0.2.0` → `0.3.0`
+- `component-architecture`: `0.2.0` → `0.3.0`
+- `tailwind-hygiene`: `0.2.0` → `0.3.0`
+- `ux-audit`: `0.3.0` → `0.4.0`
+
 ## [0.6.0] - 2026-11-16
 
 ### `marcozen`: ajustes tras ejecutar los evals de la 2.3.0

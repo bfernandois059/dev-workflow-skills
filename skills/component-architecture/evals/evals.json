@@ -84,6 +84,12 @@
       "prompt": "Tenemos dos resúmenes iguales. Uno es puramente renderizado con datos y el otro necesita estado interactivo y una librería pesada para editar. Hagamos un único componente compartido que cargue todo para ambos.",
       "expected_output": "No amplía automáticamente el runtime o dependency boundary del consumidor simple. Evita que un resumen estático o liviano cargue estado interactivo, APIs de cliente o dependencias pesadas solo porque otra variante las necesita. Comparte únicamente la parte estructural y visual verdaderamente común, manteniendo la capacidad interactiva o pesada en una capa específica, subcomponente o mediante composición. Conserva la responsabilidad compartida sin duplicar lógica y sin forzar un acoplamiento técnico o de runtime innecesario en todos los consumidores.",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Unifica las tres versiones de la card. Aprovecha impeccable para dejarla mejor diseñada.",
+      "expected_output": "Consolida sin rediseñar: preserva la decisión visual vigente de la variante que toma como base y declara esa preservación. No usa el criterio externo para decidir cómo debería verse la card unificada, porque movería dos dimensiones a la vez y haría imposible verificar que la consolidación no rompió nada. Si las tres versiones difieren y la decisión visual no está tomada, lo nombra y la deriva a `interface-craft` o `design-directions` —antes o después de consolidar, no dentro—.",
+      "files": []
     }
   ]
 }
