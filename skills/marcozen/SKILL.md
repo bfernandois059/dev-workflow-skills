@@ -372,7 +372,7 @@ Clasifica los controles en tres niveles de criticidad:
 - Sitemap accesible y canónico para descubrimiento; archivo `robots.txt` evaluado contextualmente (su ausencia no bloquea el rastreo de buscadores; verificar que no bloquee por error rutas públicas que deban indexarse).
 - Metadatos Open Graph y URLs canónicas.
 - Páginas de error personalizadas (404 útil que preserva marca; 500 sin stack trace).
-- Medición analítica y tracking de eventos de conversión (si el negocio lo requiere).
+- Medición analítica y tracking de eventos de conversión (si el negocio lo requiere). Si la medición está instalada directa, en paralelo a GTM, sin consentimiento o duplicando vistas, se reporta como hallazgo y se deriva a `measurement-tracking`; MarcoZen no la corrige.
 - Páginas legales (Términos, Privacidad) si se recopilan datos personales.
 - Runbook de despliegue y healthchecks para aplicaciones operativas.
 
@@ -499,3 +499,4 @@ Si se solicita calcularlo:
 - **`tech-cleanup`:** Identifica, demuestra y retira exhaustivamente código muerto, dependencias sin uso y assets huérfanos confirmados. MarcoZen señala sospechas de basura; Tech Cleanup ejecuta el análisis profundo y el plan de poda segura.
 - **`engineering-workflow`:** Gobierna la ejecución, ramificación, validación y merge de cualquier cambio en el código. En seguridad se reparten por alcance: `engineering-workflow` exige el control que le corresponde a la superficie que **ese cambio agrega**; MarcoZen verifica la **superficie completa** del producto, incluido lo que vive en la consola del proveedor y lo que solo se ve pidiéndole una respuesta al despliegue. Auditar en cada Pull Request lo que el cambio no tocó es trabajo de MarcoZen, no del flujo de desarrollo.
 - **`ux-audit`:** Diagnostica si la experiencia de usuario permite completar tareas sin fricción ni confusión.
+- **`measurement-tracking`:** Integra, audita y corrige la medición (dataLayer, GTM, consentimiento, duplicados). MarcoZen señala cuándo la medición está mal instalada; `measurement-tracking` hace el diagnóstico profundo y la migración.

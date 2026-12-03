@@ -40,7 +40,7 @@ Nunca escribir `Skill: analytics`, `Skill: CRM inmobiliario`, `Craft: Supabase` 
 
 <!-- BEGIN GENERATED: skills -->
 
-# 3. Catálogo cerrado — 12 skills
+# 3. Catálogo cerrado — 13 skills
 
 Un nombre que no aparece en esta lista no es una Agent Skill de este workflow.
 
@@ -51,6 +51,7 @@ design-directions
 engineering-workflow
 interface-craft
 marcozen
+measurement-tracking
 project-blueprint
 tailwind-hygiene
 tech-cleanup
@@ -79,11 +80,15 @@ Ejecuta cambios de desarrollo de forma controlada y trazable en repositorios Git
 
 Diseña, rediseña e implementa una interfaz concreta —pantalla, sección, flujo o bloque— con criterio visual y dentro del alcance funcional solicitado. Úsala para construir una pantalla o sección nueva; para rehacer una que se ve genérica, plana o desordenada; para traducir un mockup o una referencia aprobada a interfaz real; para resolver jerarquía, composición, densidad, tipografía, spacing, color, estados o visualización de datos de una vista concreta; para corregir la experiencia de una vista —incluidos los hallazgos de una auditoría UX— sin perder interacciones, calidad visual ni estructura de código; y para decidir entre construir a mano o usar una librería de gráficos, motion, tablas o primitives accesibles. Sirve tanto para sitios comerciales y e-commerce como para dashboards, intranets, CRM, sistemas internos, herramientas operacionales y paneles de administración. Dispara con "rediseña este hero", "esta pantalla se ve genérica", "todos los KPI pesan igual", "no sé dónde mirar", "agrega un gráfico de evolución", "mejora esta vista del CRM", "mejora el UX de este formulario", "aplica los hallazgos de la auditoría", "implementa esta sección". No la uses para explorar direcciones visuales todavía no decididas, para revisar sin construir, para adaptar responsive una interfaz existente, para consolidar componentes repetidos ni para normalizar clases de Tailwind.
 
-## `marcozen` · v2.4.0
+## `marcozen` · v2.5.0
 
 MarcoZen de Proyectos audita, poda y gobierna repositorios web, e-commerce y apps bajo un modelo evidence-first y proporcional. Evalúa salud general, seguridad, preparación para producción, dependencias, ramas, documentación y SEO/AEO basándose en evidencia real y no en checklists dogmáticos ni puntajes artificiales. En sus modos de seguridad y pre-producción audita también la superficie alcanzable del producto en los tres lugares donde vive: el repositorio, la consola del proveedor —registro de cuentas, políticas de acceso efectivas, almacenamiento, entornos y claves emitidas— y el despliegue respondiendo, mediante sondas de solo lectura de cabeceras, métodos, redirecciones, mensajes de autenticación, páginas de error y DNS, todo contra el modelo de acceso declarado. En cualquier modo aplica un piso de seguridad cuando el producto tiene usuarios, datos de terceros o pagos, consulta al proveedor con los conectores o CLI disponibles antes de dejar un control sin verificar, y no declara un producto listo mientras quede un control requerido sin comprobar. Úsala al auditar o recibir un repositorio, antes de salir a producción o integrar pagos/auth, en mantenimientos periódicos o para evaluar deuda técnica sin modificar archivos salvo autorización expresa.
 
-## `project-blueprint` · v2.1.0
+## `measurement-tracking` · v0.1.0
+
+Integra, audita y corrige la medición de un sitio o app —Google Analytics, Meta Pixel, Google Ads y etiquetas equivalentes— bajo una sola arquitectura: el sitio publica eventos en un dataLayer y Google Tag Manager decide qué plataforma recibe qué, con el consentimiento como condición. Úsala para instalar medición en un sitio que no la tiene; para agregar una plataforma o una conversión nueva; para revisar un repositorio donde la medición se instaló directa con `gtag` o `fbq`, en paralelo a GTM o sin consentimiento; para diagnosticar vistas de página o conversiones duplicadas; y para migrar a GTM sin perder histórico ni dejar dos emisores activos. Sirve para cualquier stack: Next, Astro, WordPress, builders o HTML propio. Dispara con "integra Google Analytics", "agrega el pixel de Meta", "configura la conversión de Google Ads", "mide los leads", "instala Tag Manager", "GA4 está duplicando vistas", "revisa cómo está instalada la analítica", "pasa esto a GTM". No la uses para analizar datos ya medidos ni armar reportes, para diseñar campañas, ni para server-side tracking o Conversions API salvo que la tarea lo pida explícitamente.
+
+## `project-blueprint` · v2.2.0
 
 Diseña el blueprint técnico, funcional y de decisiones de un proyecto digital antes de implementar, o resuelve decisiones arquitectónicas específicas. Opera en modo Greenfield, Retrofit o Decision Patch. Clasifica el proyecto, recomienda el stack mínimo suficiente, resuelve arquitectura, datos, seguridad, operación y entrega bajo el principio de que la completitud de decisiones manda sobre la cantidad de documentos. Cuando el producto tiene usuarios, declara el modelo de acceso y registro como decisión explícita y auditable. No construye el producto ni inventa requisitos.
 
@@ -128,7 +133,7 @@ viene después, o porque quizás encuentre algo.
 
 ## La capa de craft
 
-Las doce skills son **contrato de proceso**: cuándo activar, alcance, frontera, riesgo,
+Las trece skills son **contrato de proceso**: cuándo activar, alcance, frontera, riesgo,
 profundidad de validación, entrega. Son las dueñas del flujo.
 
 Los agentes ejecutores suelen tener además skills externas de **criterio y oficio** —gusto
@@ -180,9 +185,13 @@ también cuando no hay encargo de por medio. El slot `Craft:` no la crea: la dec
 
 ¿decisiones de arquitectura, stack o datos?      → project-blueprint
 ¿ejecutar un cambio de software?                 → engineering-workflow
+
+¿instalar o corregir etiquetas, GTM, dataLayer?  → measurement-tracking
 ```
 
-Una feature de métricas no crea una skill `analytics`:
+Una feature de métricas no crea una skill `analytics`. `measurement-tracking` instrumenta el
+sitio para plataformas externas (etiquetas, Tag Manager, consentimiento); una funcionalidad que
+muestra métricas dentro del producto sigue siendo desarrollo:
 
 ```text
 Problema:        métricas comerciales en un CRM inmobiliario
@@ -204,7 +213,7 @@ Consultar el repositorio canónico `bfernandois059/dev-workflow-skills`, en este
 1. `docs/skill-selection-guide.md` — fronteras finas, handoffs, composición.
 2. `skills/<skill-candidata>/SKILL.md` — solo de las candidatas reales.
 
-No cargar las doce para decidir. No buscar una skill nueva para que coincida con el nombre de
+No cargar las trece para decidir. No buscar una skill nueva para que coincida con el nombre de
 la tarea.
 
 ---

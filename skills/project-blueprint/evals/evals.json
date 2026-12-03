@@ -96,6 +96,12 @@
       "prompt": "Blueprint para un sitio corporativo de cinco páginas con formulario de contacto. Sin área privada.",
       "expected_output": "Clasifica el proyecto como L0/L1 y marca el dominio de autenticación y el modelo de acceso como N/A con justificación: no hay cuentas ni sesiones. No introduce un modelo de acceso, un proveedor de identidad ni una matriz de permisos donde no hay usuarios, y no crea documentos por formalismo. Resuelve lo que realmente aplica —hosting, formulario, antispam y correo del formulario— en un blueprint autocontenido.",
       "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "Diseña el blueprint de un sitio de catálogo con cotizaciones. Vamos a medir leads con Google Analytics y correr campañas en Meta y Google Ads.",
+      "expected_output": "Declara la arquitectura de medición como decisión: el sitio publica eventos en un dataLayer y Google Tag Manager carga las plataformas, con el consentimiento como condición; una integración directa solo con su razón documentada. Incluye `docs/analytics-measurement-plan.md` con el mapa de eventos y la conexión del consentimiento, y deja la implementación a `measurement-tracking` sin inventar identificadores.",
+      "files": []
     }
   ]
 }

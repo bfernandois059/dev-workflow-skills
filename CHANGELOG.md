@@ -2,6 +2,65 @@
 
 Los cambios relevantes de las skills se registran en este archivo.
 
+## [0.9.0] - 2026-12-03
+
+### `measurement-tracking`: medición con dataLayer, Tag Manager y consentimiento
+
+Al pedir "integra Google Analytics, Meta y Google Ads", el agente seguía la guía de cada
+proveedor por separado: un snippet de `gtag`, uno de `fbq` y otro `gtag` para Ads. Cada uno
+funcionaba solo, el build pasaba y los eventos llegaban, pero el sitio quedaba con tres
+integraciones que solo se administraban desplegando, el consentimiento cableado a mano en tres
+lugares y, cuando además se instalaba GTM, dos emisores contando lo mismo. Ocurrió aunque otros
+sitios del mismo equipo ya funcionaban con Tag Manager, y hubo que corregirlo con un segundo
+encargo. Ninguna skill decía cómo se integra la medición: `project-blueprint` proponía un plan de
+medición y `marcozen` la listaba como control contextual, pero ninguna fijaba la arquitectura.
+
+Es una skill propia y no una regla dentro de `engineering-workflow` porque tiene sus propias
+frases de activación —"integra Analytics", "agrega el pixel", "GA4 duplica vistas"— y sus
+propias fallas: vistas duplicadas en navegación del cliente, Consent Mode con categorías
+independientes, datos personales en URLs, tráfico de previews en las propiedades reales y la
+mitad del trabajo viviendo en una consola que no aparece en el diff.
+
+#### Added
+
+- **`measurement-tracking` 0.1.0.** Arquitectura por defecto: el sitio publica eventos de
+  negocio en un dataLayer y Google Tag Manager carga las plataformas, con el consentimiento como
+  condición; una integración directa solo si el proyecto la decidió y la documentó. Dos modos:
+  integrar, y auditar y corregir —auditar siempre primero; si el pedido es solo auditar, es de
+  solo lectura—. La migración retira y reemplaza en el mismo despliegue, con un interruptor de
+  entorno y sin una segunda arquitectura permanente. La configuración del contenedor se prepara,
+  se valida en vista previa y se exporta, pero no se publica sin coordinación. Ningún
+  identificador inventado, ningún dato personal hacia una plataforma, atribución de campañas sin
+  eliminarla ni abrirla sin condición, y verificación en el navegador —sin consentimiento, por
+  categoría, una vista por navegación, una conversión por acción real, el sitio funcionando sin
+  etiquetas— declarando lo que no se comprobó.
+- `references/`: contrato del dataLayer (vistas de página, páginas privadas, qué nunca se
+  publica, mapa de eventos), consentimiento y privacidad (puente de consentimiento, categorías,
+  etiquetas que no son de Google, atribución, entornos), configuración del contenedor y pruebas
+  de auditoría.
+- `scripts/scan_tracking.py`: inventario de solo lectura de cargas directas, GTM, dataLayer,
+  consentimiento, vistas de página, posibles fugas de URL, identificadores y variables de
+  entorno —solo nombres, nunca valores—, con señales como "cargas directas y GTM a la vez".
+- Siete evals, entre ellas la centralización de un sitio real con GA4 y Meta directos, rutas
+  privadas y categorías de consentimiento separadas.
+
+#### Changed
+
+- `project-blueprint`: la arquitectura de medición se declara como decisión, y
+  `docs/analytics-measurement-plan.md` registra la arquitectura, el mapa de eventos y la conexión
+  del consentimiento. Un eval nuevo.
+- `marcozen`: la medición directa, duplicada o sin consentimiento se reporta como hallazgo y se
+  deriva a `measurement-tracking`, que entra en sus fronteras. Un eval nuevo.
+- `README.md`, `docs/skill-selection-guide.md`, `docs/agent-skills-catalog.md` y los demás
+  documentos pasan de doce a trece skills; la guía suma la fila de selección y dos handoffs, y el
+  catálogo distingue instrumentar el sitio de construir una funcionalidad de métricas.
+
+#### Versiones
+
+- `measurement-tracking`: nueva, `0.1.0`
+- `project-blueprint`: `2.1.0` → `2.2.0`
+- `marcozen`: `2.4.0` → `2.5.0`
+
 ## [0.7.0] - 2026-12-03
 
 ### Familia visual y `ux-audit`: convivencia declarada con las skills de craft externas
