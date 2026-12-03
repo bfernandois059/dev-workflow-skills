@@ -362,12 +362,12 @@ Después de regenerar, volver a copiar el catálogo a la carpeta del chat: esa c
 |---|---|---|---|
 | `project-blueprint` | `2.1.0` | `skills/project-blueprint/VERSION` | `project-blueprint-v2.1.0` |
 | `engineering-workflow` | `2.2.0` | `skills/engineering-workflow/VERSION` | `engineering-workflow-v2.2.0` |
-| `visual-foundation` | `0.3.0` | `skills/visual-foundation/VERSION` | `visual-foundation-v0.3.0` |
+| `visual-foundation` | `0.4.0` | `skills/visual-foundation/VERSION` | `visual-foundation-v0.4.0` |
 | `design-directions` | `0.3.0` | `skills/design-directions/VERSION` | `design-directions-v0.3.0` |
-| `interface-craft` | `0.4.0` | `skills/interface-craft/VERSION` | `interface-craft-v0.4.0` |
-| `adaptive-layout` | `0.3.0` | `skills/adaptive-layout/VERSION` | `adaptive-layout-v0.3.0` |
+| `interface-craft` | `0.5.0` | `skills/interface-craft/VERSION` | `interface-craft-v0.5.0` |
+| `adaptive-layout` | `0.4.0` | `skills/adaptive-layout/VERSION` | `adaptive-layout-v0.4.0` |
 | `visual-consistency` | `0.3.0` | `skills/visual-consistency/VERSION` | `visual-consistency-v0.3.0` |
-| `component-architecture` | `0.3.0` | `skills/component-architecture/VERSION` | `component-architecture-v0.3.0` |
+| `component-architecture` | `0.4.0` | `skills/component-architecture/VERSION` | `component-architecture-v0.4.0` |
 | `tailwind-hygiene` | `0.3.0` | `skills/tailwind-hygiene/VERSION` | `tailwind-hygiene-v0.3.0` |
 | `ux-audit` | `0.4.0` | `skills/ux-audit/VERSION` | `ux-audit-v0.4.0` |
 | `marcozen` | `2.4.0` | `skills/marcozen/VERSION` | `marcozen-v2.4.0` |

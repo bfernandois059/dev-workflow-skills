@@ -289,6 +289,14 @@ necesarias obligando a los consumidores a saltárselo.
 en vez de `<div onClick>`), navegación por teclado, focus management, IDs y atributos `aria-*`. Si
 el primitive existente ya los resuelve, delega en él.
 
+**Estructura del documento en el contrato.** Consolidar no aplana el marcado: el componente
+compartido conserva los elementos con significado de las implementaciones que reemplaza
+—`article`, encabezados, `p`, listas— y no los cambia por `div`. El **nivel** de encabezado
+depende de la página donde vive el componente, no del componente; si las implementaciones lo
+usaban en niveles distintos, el contrato lo expone como decisión del consumidor (prop, slot o el
+mecanismo que use el stack) en vez de fijarlo. Los principios están en
+[`interface-craft`](../interface-craft/SKILL.md#estructura-del-documento).
+
 ---
 
 ## Variantes semánticas, no flags de página

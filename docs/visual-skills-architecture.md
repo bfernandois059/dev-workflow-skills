@@ -118,7 +118,8 @@ existente como evidencia del estado real.
 `Confirmado` / `Derivado` / `Pendiente de validar`.
 
 **Qué puede modificar.** `docs/ui-system.md` y los tokens o configuración que ese contrato
-declara (variables CSS, `tailwind.config`, tema). Nada más.
+declara (variables CSS, `tailwind.config`, tema). Nada más. Cuando el sistema vive en una plataforma —un builder o
+un CMS—, lo lee con las herramientas o skills de esa plataforma.
 
 **Qué no debe absorber.** El diseño de páginas completas como responsabilidad principal, la
 crítica de interfaz, y la definición de arquitectura de información —eso es `project-blueprint`.
@@ -173,7 +174,8 @@ cuando la tarea lo requiera.
 
 **Cuándo usarla.** Para construir una pantalla, sección o flujo nuevo; para rehacer uno que no
 funciona visualmente; para corregir la experiencia de una vista, por pedido directo o aplicando
-hallazgos de `ux-audit`; cuando hay una referencia aprobada que traducir a interfaz real.
+hallazgos de `ux-audit`; cuando hay una referencia aprobada que traducir a interfaz real; para
+corregir un marcado que solo es `div` sin cambiar el render.
 
 **Cuándo no usarla.** Para revisar sin construir (`visual-consistency` o `ux-audit`). Para
 explorar direcciones aún no decididas (`design-directions`). Para normalizar clases sin cambiar
@@ -188,6 +190,12 @@ visuales relevantes explicadas, el eje que la tarea movió y lo que se preservó
 **Qué puede modificar.** El código de la interfaz dentro del alcance solicitado: composición,
 layout, escala, densidad y estructura visual. Puede replantear —no solo ajustar— cuando la
 estructura actual es el problema.
+
+**Estructura del documento.** Lo que construye queda legible para una persona: el contenido lleva
+el elemento que dice qué es, la presentación usa los envoltorios que necesite, y cada sección se
+sostiene sola. Son principios de HTML, iguales en cualquier stack; **cómo** se expresan —tokens,
+clases, componentes, nombres— lo deciden el proyecto y, cuando existen, las skills o la
+documentación propias de la plataforma.
 
 **Qué no debe absorber.** El alcance funcional. Rediseñar una pantalla no autoriza a cambiar
 qué hace. Tampoco absorbe las dimensiones que la tarea no pidió mover (regla 10): mejorar la
