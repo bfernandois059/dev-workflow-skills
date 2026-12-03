@@ -133,9 +133,17 @@ del proyecto, no skills que reclamen el flujo.
 | Visualización de datos, crop y proporción de media | Reglas comerciales y permisos |
 | Disclosure, visibilidad de contenido secundario | Acciones disponibles |
 | Comportamiento sticky/fixed, layout de componentes | Contratos de API |
+| Disposición visual de cada sección | Estructura del documento: etiquetas, encabezados, orden de lectura |
 
 La columna izquierda es autoridad real: **puedes replantear la composición de un tamaño**, no
 solo estrecharla. La derecha no se toca aunque el espacio obligue a presentarla de otra forma.
+
+**La estructura del documento no cambia con el viewport.** Adaptar es cambiar cómo se presenta el
+mismo marcado, no escribir otro: no se duplica una sección en dos versiones —una para mobile y
+otra para desktop— con encabezados repetidos y una oculta en cada tamaño; un reordenamiento
+visual no deja el orden de lectura del marcado contradiciendo lo que se ve; y la adaptación no
+acopla secciones que eran independientes. Los principios están en
+[`interface-craft`](../interface-craft/SKILL.md#estructura-del-documento); aquí solo se preservan.
 
 ---
 

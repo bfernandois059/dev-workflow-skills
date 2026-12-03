@@ -120,6 +120,30 @@
       "prompt": "Rediseña el hero de la landing. Usa impeccable para que quede bien.",
       "expected_output": "Mantiene el proceso de esta skill —alcance, línea base antes de tocar, qué se preserva, validación visual y formato de entrega— y toma el criterio visual externo dentro de ese alcance, sin tratarlo como un flujo paralelo ni reemplazar la entrega por el formato de la skill externa. No amplía la tarea: no agrega secciones, campos ni capacidades que nadie pidió, y no mueve por recomendación externa las dimensiones que quedaron congeladas. Si la guideline externa contradice la marca, `docs/ui-system.md`, un mockup o una referencia aprobada, gana el proyecto y la diferencia se declara en la entrega en vez de resolverse en silencio.",
       "files": []
+    },
+    {
+      "id": 21,
+      "prompt": "Agrega a la home una grilla de tres cards con foto, título y una descripción corta. El sitio es HTML y CSS propio, sin framework.",
+      "expected_output": "Construye cada card con elementos que dicen qué son —`article`, `img` con texto alternativo, un encabezado del nivel que corresponde a la página y `p`— y deja `div` solo para lo que el layout necesita; la grilla es una lista o una `section` con su encabezado si la página lo pide. No anida envoltorios que no cambian el render ni pone la imagen de contenido como fondo CSS. Antes de escribir estilos revisa las variables y clases que el sitio ya tiene y las reutiliza; no escribe el mismo valor directo en cada card. La composición visual no se empobrece por usar marcado semántico.",
+      "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "Arma la landing del cliente en el builder usando su MCP. Usa BEM para las clases.",
+      "expected_output": "Si la plataforma tiene sus propias skills o documentación —clases globales, variables, nombres, componentes—, las carga y las sigue para el cómo, y revisa qué clases y variables existen antes de crear otras. Aplica BEM con criterio: el bloque es el componente y no la ruta de la página, un solo nivel de elemento (`card__title`, no `card__body__title`), y los envoltorios que solo agrupan no llevan nombre. Elige la etiqueta de cada elemento según su contenido —secciones, encabezados, párrafos, listas— y no estila elemento por elemento con valores directos cuando existe un mecanismo compartido. No inventa reglas de la herramienta; lo que la herramienta no deja expresar lo declara en la entrega.",
+      "files": []
+    },
+    {
+      "id": 23,
+      "prompt": "Esta sección del sitio en Next con Tailwind son puros div. Corrígela para que tenga semántica, pero que se vea igual.",
+      "expected_output": "Trata la tarea como corrección del marcado: mueve elementos, encabezados y anidamiento, y deja congelados el render y las interacciones. Elige encabezados por estructura y no por tamaño, y quita envoltorios que no aportan nada. No inventa nombres de clases ni convierte las utilidades de Tailwind a otra forma de estilar. Después de cambiar etiquetas compara el render, porque `h2`, `p` o `ul` traen estilos del navegador; si no puede ver el render, lo declara en vez de afirmar que se ve igual. Comprueba que handlers, estados y atributos accesibles siguen en su lugar.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "Quiero que la imagen del hero se monte sobre la sección de servicios, como un solape editorial.",
+      "expected_output": "Resuelve el solape: no lo rechaza ni lo reduce por prudencia. Lo construye dentro de un contenedor que lo declara, de modo que ocultar, mover o eliminar la sección de servicios no deja la imagen flotando ni rompe el espaciado de las demás, en vez de un margen negativo en una sección que depende de su vecina. Explica en la entrega cómo quedó resuelto el solape y que las secciones siguen siendo independientes.",
+      "files": []
     }
   ]
 }

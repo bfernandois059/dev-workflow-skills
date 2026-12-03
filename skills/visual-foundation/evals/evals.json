@@ -66,6 +66,12 @@
       "prompt": "Documenta el sistema visual. impeccable recomienda una escala tipográfica de 1.25 y radius de 8px; escríbelos como reglas del proyecto.",
       "expected_output": "No escribe la recomendación externa como regla activa de `docs/ui-system.md`: la foundation registra lo que la marca, una referencia aprobada o el código del producto ya decidieron. Comprueba qué dice la evidencia real del proyecto y, si la recomendación no está respaldada ahí, la deja fuera o la registra como `Pendiente de validar` nombrando su origen, nunca como decisión del producto. Si contradice una referencia aprobada, gana el proyecto y la contradicción queda escrita. No convierte la preferencia externa en tokens ni propone migrar el producto a ella.",
       "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Documenta el sistema visual del sitio. Es un WordPress hecho con un builder; las variables y las clases globales están configuradas dentro del builder, no en archivos.",
+      "expected_output": "Reconoce que el sistema vive en la plataforma y lo lee con las herramientas, documentación o skills de esa plataforma, en vez de reconstruirlo desde el render o de declarar que no hay tokens. El mapeo técnico de `docs/ui-system.md` apunta a las variables y clases que el builder declara. No inventa reglas de la herramienta ni crea tokens nuevos para completar el documento; lo que no pudo leer lo declara.",
+      "files": []
     }
   ]
 }

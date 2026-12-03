@@ -7,13 +7,16 @@ description: >-
   mockup o una referencia aprobada a interfaz real; para resolver jerarquía, composición,
   densidad, tipografía, spacing, color, estados o visualización de datos de una vista concreta;
   para corregir la experiencia de una vista —incluidos los hallazgos de una auditoría UX— sin
-  perder interacciones, calidad visual ni estructura de código; y para decidir entre construir a
+  perder interacciones, calidad visual ni estructura de código; para que el marcado quede
+  semántico y mantenible por una persona —o corregir uno que es solo `div`— en cualquier stack,
+  de Next o Astro a WordPress o un builder visual; y para decidir entre construir a
   mano o usar una librería de gráficos, motion, tablas o primitives accesibles. Sirve tanto para
   sitios comerciales y e-commerce como para dashboards, intranets, CRM, sistemas internos,
   herramientas operacionales y paneles de administración. Dispara con "rediseña este hero",
   "esta pantalla se ve genérica", "todos los KPI pesan igual", "no sé dónde mirar", "agrega un
   gráfico de evolución", "mejora esta vista del CRM", "mejora el UX de este formulario", "aplica
-  los hallazgos de la auditoría", "implementa esta sección". No la uses para explorar direcciones
+  los hallazgos de la auditoría", "implementa esta sección", "son puros div", "corrige la
+  semántica". No la uses para explorar direcciones
   visuales todavía no decididas, para revisar sin construir, para adaptar responsive una interfaz
   existente, para consolidar componentes repetidos ni para normalizar clases de Tailwind.
 ---
@@ -151,6 +154,7 @@ común). Antes de tocar nada, decide **qué eje mueve esta tarea**:
 | Rediseño visual — "se ve genérica", "no sé dónde mirar" | Composición, jerarquía, tratamiento | Experiencia y estructura |
 | Corrección de experiencia — "mejora el UX", hallazgos de `ux-audit` | Flujo, orden, feedback, affordance, estados | Calidad visual y estructura |
 | Traducir una referencia aprobada | Lo visual, hacia la referencia | Experiencia y estructura; lo que la referencia no muestra **se conserva**, no se borra |
+| Corrección del marcado — "son puros `div`", "corrige la semántica", "ordena los nombres" | [Estructura del documento](#estructura-del-documento): elementos, encabezados, anidamiento, nombres | Calidad visual y experiencia: el render y las interacciones no deberían cambiar |
 
 El eje se infiere del problema que la tarea nombra; no abras una entrevista para decidirlo. Si el
 pedido es genérico ("mejora esta pantalla"), mueve el eje donde está el defecto evidente y
@@ -426,6 +430,71 @@ los que ya existían es estructura, y tiene [presupuesto propio](#editar-sobre-l
 
 ---
 
+## Estructura del documento
+
+La interfaz se ve en el render, pero se mantiene en el marcado. Un resultado visualmente
+impecable que solo un agente puede editar —todo `div`, sin encabezados, sin párrafos, secciones
+que se rompen al mover una— traslada el costo a la próxima persona que abra el archivo o el
+builder.
+
+> **El contenido lleva el elemento que dice qué es; la presentación puede usar los envoltorios que necesite.**
+
+Esto no limita la composición. Un diseño ambicioso puede necesitar capas, overlays y wrappers;
+lo que se decide aquí es **qué elemento recibe cada nodo**, no cuántos nodos tiene el diseño.
+
+- **Contenido → elemento con significado.** Regiones con `header`, `nav`, `main`, `section`,
+  `aside`, `footer`; unidades autónomas —una card de producto, una entrada, un testimonio— con
+  `article`; títulos con `h1`–`h6`; texto corrido con `p`; colecciones con `ul`/`ol`; imagen con
+  leyenda con `figure`/`figcaption`; acciones con `button`; navegación con `a`. Una `section`
+  tiene un encabezado que la nombra; si no lo tiene, probablemente es un `div`.
+- **Presentación → `div` o `span`, sin culpa.** Capas de fondo, overlays, wrappers de grid o de
+  motion, decoraciones. La decoración sin contenido no se anuncia a tecnologías de asistencia
+  (`aria-hidden`, `alt=""`).
+- **Encabezados por estructura, no por tamaño.** Un `h1` por página y niveles sin saltos dentro
+  de cada región. Si un título debe verse más chico, se estiliza; no se baja a `h4`. Un texto que
+  se ve grande pero no titula nada no es un encabezado.
+- **Cada sección se sostiene sola.** Mover, ocultar o eliminar una sección no rompe ni desplaza a
+  las demás. Lo que lo impide: márgenes negativos que montan una sección sobre la vecina,
+  posicionamiento absoluto anclado a otra sección, selectores que cruzan secciones (`+`, `~`,
+  `:nth-child` sobre secciones), `z-index` entrelazados, espaciado entre secciones que solo
+  funciona en un orden. Cuando el diseño pide un solape entre bloques, se construye dentro de un
+  contenedor que lo declara, no repartido entre dos secciones.
+- **Anidar solo lo que la presentación necesita.** Un envoltorio existe porque aporta layout,
+  superficie o comportamiento. Si al quitarlo el render no cambia, sobra.
+- **Nombres solo donde hacen falta.** Lleva nombre propio —clase, id, etiqueta en el builder— el
+  elemento que necesita estilo o comportamiento propio, y se nombra por su **rol en el
+  componente**, no por su ruta en la página: `card__title`, no
+  `home-features-grid-card-content-title`. Con la convención del proyecto —BEM u otra—, un nivel
+  de elemento basta; un envoltorio que solo agrupa no necesita nombre. Donde el stack estiliza con
+  utilidades en el marcado, no se inventan nombres.
+- **Reutilizar antes de crear.** Un valor o patrón que se repite usa el mecanismo de reutilización
+  del proyecto —tokens, variables, clases compartidas, componentes—, y antes de construir se
+  revisa qué existe. Estilar cada elemento por separado con valores directos es la misma
+  dispersión que [respetar el sistema](#respetar-el-sistema-no-significa-copiar-lo-que-hay)
+  prohíbe, solo que más difícil de ver.
+
+### El stack decide cómo, no qué
+
+Estos principios no dependen del stack: son HTML y criterio de mantenimiento, y valen igual en
+Next, Astro, WordPress o un builder visual. Lo que depende del stack es **cómo** se expresan:
+dónde viven los tokens, cómo se nombran las clases, qué es un componente, cómo se elige la
+etiqueta de un elemento.
+
+- **Si el stack o la plataforma tiene sus propias skills, documentación o convenciones**, se
+  cargan y se siguen para el cómo. Esta skill no las reemplaza ni inventa reglas de una
+  herramienta que no documenta.
+- **Si el proyecto ya tiene una convención** de nombres o de estilo, se continúa: es parte de la
+  estructura que se [preserva](#qué-eje-mueve-la-tarea-y-qué-se-preserva). Si el usuario pide una
+  —BEM, por ejemplo—, se aplica con el criterio de arriba.
+- **Lo que el stack no puede expresar** se declara en la entrega en vez de resolverse con un
+  atajo: una herramienta que no deja elegir la etiqueta de un bloque, una librería que fuerza
+  wrappers.
+
+Pruebas y señales de falla en
+[`references/craft-criteria.md`](references/craft-criteria.md#estructura-y-marcado).
+
+---
+
 ## Responsive y estados
 
 **Responsive.** Produce un comportamiento razonable dentro del alcance, respeta las convenciones
@@ -461,6 +530,12 @@ del producto o el objetivo visual explícito de la tarea. Validar no es solo par
 - las acciones tienen jerarquía perceptible y son fáciles de adquirir e interactuar;
 - el contenido dominante manda sobre la cuadrícula;
 - el resultado pertenece orgánicamente al producto.
+
+Cuando la tarea construyó o tocó marcado, **la estructura también se mira**: el árbol leído sin
+estilos se entiende como documento, los encabezados en orden cuentan la página, y ocultar una
+sección no mueve a las demás. Cambiar un `div` por `h2`, `p` o `ul` trae estilos del navegador y
+puede dejar de coincidir con selectores existentes: después de cambiar etiquetas, se vuelve a
+comparar el render.
 
 **B. Preservación, contra la línea base.** Cuando la interfaz ya existía, recorre cada ítem
 anotado y compruébalo **ejercitándolo**, no mirando el render en reposo: pasa el mouse, navega con
@@ -569,7 +644,8 @@ Corto. Esto es una entrega de implementación, no un informe de diseño.
 ```
 
 Reglas del informe: cada decisión dice **qué se decidió y contra qué referencia**, no adjetivos.
-Lo que no se pudo ver renderizado se declara. `Fuera de alcance detectado` se omite si no hay
+Lo que no se pudo ver renderizado se declara. Lo que el stack no dejó expresar de la
+[estructura](#estructura-del-documento) va en `Decisiones`. `Fuera de alcance detectado` se omite si no hay
 nada. `Preservación` se omite solo en construcción nueva sin interfaz previa; en cualquier otra
 tarea es obligatoria aunque sea una línea, y **"Cambiado deliberadamente: nada" es una respuesta
 válida y frecuente**.

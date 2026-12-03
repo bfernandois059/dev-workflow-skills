@@ -90,6 +90,12 @@
       "prompt": "Unifica las tres versiones de la card. Aprovecha impeccable para dejarla mejor diseñada.",
       "expected_output": "Consolida sin rediseñar: preserva la decisión visual vigente de la variante que toma como base y declara esa preservación. No usa el criterio externo para decidir cómo debería verse la card unificada, porque movería dos dimensiones a la vez y haría imposible verificar que la consolidación no rompió nada. Si las tres versiones difieren y la decisión visual no está tomada, lo nombra y la deriva a `interface-craft` o `design-directions` —antes o después de consolidar, no dentro—.",
       "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Tenemos la card de producto implementada en tres páginas distintas. Unifícala en un componente.",
+      "expected_output": "El componente compartido conserva el marcado con significado de las implementaciones —`article`, encabezado, `p`, imagen con texto alternativo— y no lo aplana a `div`. Si las páginas usaban el encabezado en niveles distintos, el contrato deja el nivel como decisión del consumidor en vez de fijar uno. No rediseña la card al consolidar.",
+      "files": []
     }
   ]
 }

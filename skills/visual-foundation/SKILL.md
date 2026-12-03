@@ -136,6 +136,7 @@ Antes de escribir nada, busca qué material existe:
 | Direcciones visuales aprobadas | resultado de `design-directions` formalmente aceptado |
 | Documentos de producto | `docs/04-ux-content-and-design-system.md`, blueprint, `PRD` |
 | Tokens y tema declarados | `tailwind.config.*`, variables CSS, `theme.*`, tokens |
+| Sistema gestionado por una plataforma | builder o CMS con sus propias variables, clases globales o estilos de tema; se lee con las herramientas o skills de esa plataforma |
 | Librería visual en uso | `package.json` (UI kit, motion, gráficos, primitives) |
 | Evidencia de la implementación | componentes, layouts, hojas de estilo, clases de utilidad |
 | Interfaz renderizada | local o URL, si el usuario la ofrece |
@@ -332,6 +333,8 @@ Si el proyecto ya cuenta con variables CSS, tema de Tailwind, tokens o una libre
 > **Documentation does not require token proliferation.**
 
 Si la tarea no incluye explícitamente sincronizar código de tokens, limítate a documentar el mapeo existente en `docs/ui-system.md`.
+
+Cuando el sistema vive en una plataforma —un builder o un CMS que guarda variables, clases globales o estilos de tema fuera del código—, el mapeo técnico apunta a lo que esa plataforma declara. Se lee con sus propias herramientas, documentación o skills, que deciden cómo se expresa cada token en ella; no se reconstruye desde el render ni se inventan reglas de una herramienta que no documenta.
 
 ---
 
