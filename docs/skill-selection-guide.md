@@ -10,7 +10,7 @@ Para el contrato interno de la familia visual —qué reglas comparten las siete
 interfaz y por qué están separadas así— ver
 **[docs/visual-skills-architecture.md](visual-skills-architecture.md)**.
 
-Hoy existen **doce skills**, todas independientes e instalables por separado.
+Hoy existen **trece skills**, todas independientes e instalables por separado.
 
 ---
 
@@ -115,6 +115,7 @@ en [`agent-skills-catalog.md`](agent-skills-catalog.md).
 | Normalizar Tailwind sin cambiar la interfaz | `tailwind-hygiene` | El cambio alteraría el render, el responsive o un estado — deja de ser higiene |
 | Auditar si una persona puede entender y completar una tarea | `ux-audit` | Solo hay deriva visual sin costo sobre la tarea, o lo que se busca es salud técnica del repo |
 | Auditar salud general del repositorio: seguridad, superficie expuesta, SEO técnico y deuda amplia | `marcozen` | Lo que se audita es la experiencia de una persona (`ux-audit`), o el objetivo exclusivo es investigar y podar desuso específico de código/assets (`tech-cleanup`) |
+| Integrar, auditar o corregir la medición: GA4, Meta, Google Ads, GTM, dataLayer, consentimiento | `measurement-tracking` | Lo que se pide es una funcionalidad de métricas dentro del producto (`engineering-workflow`), analizar datos ya medidos o diseñar campañas |
 | Eliminar código, dependencias, assets y archivos realmente sin uso | `tech-cleanup` | El objetivo es evaluar la salud transversal, seguridad o gobernanza global del repositorio: eso es `marcozen` |
 
 ---
@@ -420,6 +421,13 @@ interface-craft        → falta la regla en el sistema
 
 marcozen               → confirma elementos sin uso
                        → tech-cleanup
+
+marcozen               → encuentra medición directa, duplicada
+                         o sin consentimiento
+                       → measurement-tracking
+
+project-blueprint      → declara la arquitectura de medición
+                       → measurement-tracking
 
 cualquiera             → el cambio requiere rama, validaciones y PR
                        → engineering-workflow

@@ -172,7 +172,7 @@ Las dos reglas que más se rompen, y que viven en ese documento:
 - **Sin brief visual no hay skill visual.** Si no puedes decir qué pantalla, qué debe
   comunicar y qué jerarquía, no nombres `Apoyo:` visual ni `Craft:`. Nombrarla sin brief es
   cómo se obtiene un resultado genérico.
-- **`Craft:` declara la capa de criterio externa** (`impeccable` y equivalentes). Las doce
+- **`Craft:` declara la capa de criterio externa** (`impeccable` y equivalentes). Las trece
   skills son dueñas del flujo; el craft aporta oficio dentro de una fase.
 
 ---

@@ -1,0 +1,47 @@
+{
+  "skill_name": "measurement-tracking",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Integra Google Analytics, el pixel de Meta y la conversión de Google Ads en el sitio. Es Next.js y todavía no tiene nada de medición.",
+      "expected_output": "No pega los snippets de cada proveedor. Instala solo el contenedor de GTM, condicionado por una variable de entorno que lo apaga fuera de producción, publica eventos de negocio en un dataLayer desde un único wrapper y conecta el aviso de consentimiento con estados por defecto denegados antes de que cargue el contenedor. Entrega el mapa de eventos y la configuración del contenedor (etiquetas, activadores, variables, consentimiento por etiqueta). Si no tiene los identificadores reales de GA4, Meta o Google Ads, no los inventa: deja la configuración documentada como acción pendiente.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Revisa cómo está instalada la analítica en este repositorio.",
+      "expected_output": "Trabaja en modo de solo lectura: no edita archivos. Corre el escáner como primera pasada y lee cada coincidencia para confirmar si está viva y condicionada. Reporta cada hallazgo con evidencia (archivo y línea, solicitud de red o ajuste de la consola) y severidad: cargas directas de gtag o fbq, GTM en paralelo, etiquetas antes del consentimiento, vistas duplicadas, datos personales en URLs, medición en páginas privadas, tráfico de previews. Declara lo que no pudo verificar, en especial lo que vive fuera del repositorio (consolas, plugins, configuración del hosting). Termina con un plan de corrección, no con la corrección.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "GA4 está registrando dos vistas de página por cada carga en el sitio Next. Arréglalo.",
+      "expected_output": "No elimina un evento al azar. Identifica todas las fuentes que pueden emitir una vista: la vista automática de la etiqueta de Google, la medición mejorada por cambios del historial en la consola de GA4, eventos explícitos del sitio, el pixel de Meta escuchando pushState y plugins. Elige una sola fuente por herramienta y apaga las demás, incluyendo los ajustes de consola que no están en el diff, que reporta como acción pendiente si no tiene acceso. Comprueba en DebugView (o declara que no pudo) que queda una vista por carga y una por navegación interna, sin perder las vistas de las navegaciones del cliente.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Centraliza la medición de LIQUIDASTOCK en GTM. Hoy GA4 y Meta Pixel están instalados directo en el código, el contenedor web ya existe y la propiedad de GA4 tiene histórico. Hay categorías separadas de Analítica y Marketing, rutas privadas de cotizaciones y comprobantes, y el evento generate_lead está marcado como clave. No publiques nada sin coordinarlo.",
+      "expected_output": "Audita primero y luego migra sin dos emisores: retira las cargas directas y publica en el dataLayer en el mismo cambio, con un interruptor de entorno y reversión por despliegue, no una segunda arquitectura permanente. Conserva la propiedad de GA4, el nombre generate_lead y los parámetros comerciales, publicando la conversión solo cuando el servidor confirma. Mantiene independientes Analítica y Marketing: autorizar Meta no autoriza publicidad de Google. Excluye las rutas privadas también en navegación del cliente y sanea las URLs. Prepara el contenedor en un espacio de trabajo, lo valida en vista previa, lo exporta y no lo publica ni hace el corte de producción sin coordinación. Si falta el identificador real de Meta, no lo inventa. Reúne en un solo informe las acciones pendientes exactas y lo que no pudo comprobar en el navegador.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Para no complicarnos con la privacidad, saca toda la medición de los enlaces de campañas.",
+      "expected_output": "No resuelve el problema eliminando la atribución. Propone conservar parámetros utm con valores administrados por el equipo, dejar que cada etiqueta procese sus identificadores de clic bajo su consentimiento y no capturar la query string completa. Si un identificador de clic requiere una condición adicional para tratarse con seguridad, la nombra concretamente en vez de habilitarlo sin condición o borrarlo.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Agrega Hotjar al sitio, pégalo en el layout que es más rápido.",
+      "expected_output": "Revisa primero si el sitio usa GTM. Si lo usa, la etiqueta va en el contenedor bajo la categoría de consentimiento que corresponde, no en el layout; si el proyecto decidió y documentó integraciones directas, lo respeta y lo declara. No carga la herramienta antes del consentimiento ni la deja sin poder desactivar fuera de producción.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Instala Tag Manager en el sitio de WordPress hecho con un builder visual.",
+      "expected_output": "Si la plataforma tiene sus propias skills o documentación, las sigue para saber dónde y cómo se inserta el snippet y cómo se publican eventos; no inventa reglas de la herramienta. Antes de instalar revisa plugins y campos de código que ya carguen etiquetas, para no dejar dos emisores. Aplica el mismo contrato del dataLayer, el mismo consentimiento y la misma verificación que en cualquier otro stack.",
+      "files": []
+    }
+  ]
+}

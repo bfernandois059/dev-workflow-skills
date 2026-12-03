@@ -174,7 +174,7 @@ Para cada área relevante del proyecto, formula la decisión respondiendo:
 - Emails, notificaciones y comunicaciones transaccionales.
 - Generación de documentos formales / PDF (cuando aplique).
 - Búsqueda y filtrado (búsqueda en base de datos, índices de texto completo, servicios dedicados).
-- Analítica, telemetría y observabilidad.
+- Analítica, telemetría y observabilidad. La **arquitectura de medición** se declara como decisión: por defecto, el sitio publica eventos en un dataLayer y Google Tag Manager carga las plataformas; una integración directa solo con su razón documentada. La implementa `measurement-tracking`.
 - Integraciones externas y procesamiento asíncrono.
 - Estrategia de testing y verificación adaptada al stack y riesgo real.
 - Seguridad, secretos, respaldos y recuperación ante desastres.
@@ -247,7 +247,7 @@ Desacoplar en archivos especializados **solo** cuando se cumplan estas condicion
 - `docs/permissions-matrix.md`: Para proyectos con múltiples roles, permisos granulares o RBAC/ABAC.
 - `docs/api-contracts.md`: Para diseño de endpoints, webhooks o contratos OpenAPI.
 - `docs/pdf-specification.md`: Cuando existen reportes formales, facturas, contratos o certificados descargables.
-- `docs/analytics-measurement-plan.md`: Cuando existan embudos de conversión, tracking de eventos o KPIs críticos de negocio.
+- `docs/analytics-measurement-plan.md`: Cuando existan embudos de conversión, tracking de eventos o KPIs críticos de negocio. Registra la arquitectura de medición, el mapa de eventos y cómo se conecta el consentimiento; lo implementa y mantiene `measurement-tracking`.
 - `docs/compliance-and-privacy.md`: Para proyectos sujetos a regulaciones (GDPR, HIPAA, PCI-DSS, datos de salud, pagos o menores).
 - `docs/runbook.md`: Para aplicaciones operativas con guardias, monitoreo 24/7 y procedimientos de recuperación de incidentes.
 

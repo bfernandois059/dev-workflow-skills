@@ -15,9 +15,9 @@ sin adivinar, y para que la implementación posterior de cada pieza no invada a 
 > `skills/adaptive-layout/`, `skills/component-architecture/`, `skills/tailwind-hygiene/`). La
 > familia visual está completa; este documento sigue siendo el contrato que cada pieza respeta.
 
-> **Alcance:** este documento cubre **solo la familia visual**. Para decidir cuál de las **doce**
+> **Alcance:** este documento cubre **solo la familia visual**. Para decidir cuál de las **trece**
 > skills del repositorio corresponde a un problema —incluidas `project-blueprint`,
-> `engineering-workflow`, `ux-audit`, `marcozen` y `tech-cleanup`—, la fuente es
+> `engineering-workflow`, `ux-audit`, `marcozen`, `tech-cleanup` y `measurement-tracking`—, la fuente es
 > **[docs/skill-selection-guide.md](skill-selection-guide.md)**.
 
 ## Titularidad
@@ -645,6 +645,6 @@ Las siete skills visuales no cambiaron su contrato con ese reemplazo: solo se ac
 referencias operativas que nombraban a `ux-critic`, nombre que ya no existe como skill
 instalable y que hoy solo sobrevive en el historial del `CHANGELOG.md`.
 
-La integración del sistema completo —las doce skills documentadas como un solo sistema de
+La integración del sistema completo —las trece skills documentadas como un solo sistema de
 selección— vive en **[docs/skill-selection-guide.md](skill-selection-guide.md)**. Este documento
 sigue acotado a la familia visual y no duplica esa matriz.
