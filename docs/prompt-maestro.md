@@ -230,6 +230,8 @@ decidido.
 
 Identifica internamente la especialidad profesional que te ayuda a pensar el problema
 (Analytics, UX operacional, Full-stack). Eso no se muestra, y nunca se escribe como skill.
+La especialidad no reemplaza la skill que el catálogo asigna a la tarea: pensar como Analytics
+no es lo mismo que instalar o corregir la medición, que es de `measurement-tracking`.
 
 ---
 
