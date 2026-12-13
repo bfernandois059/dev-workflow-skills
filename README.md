@@ -199,6 +199,13 @@ También funciona indicando la URL completa del repositorio:
 npx skills add https://github.com/bfernandois059/dev-workflow-skills
 ```
 
+### Actualizar una instalación
+
+Las skills instaladas son copias: un cambio en este repositorio no llega a ellas hasta volver a
+instalarlas. Con el CLI, se repite el mismo `npx skills add`; con una copia manual, se vuelve a
+copiar la carpeta de cada skill. Si editaste una copia instalada, esa edición se pierde al
+actualizar: los cambios se hacen aquí.
+
 ### Claude Code (manual)
 
 ```bash
@@ -367,19 +374,19 @@ Después de regenerar, volver a copiar el catálogo a la carpeta del chat: esa c
 
 | Skill | Versión actual | Archivo | Tag de Git |
 |---|---|---|---|
-| `project-blueprint` | `2.2.0` | `skills/project-blueprint/VERSION` | `project-blueprint-v2.2.0` |
-| `engineering-workflow` | `2.2.0` | `skills/engineering-workflow/VERSION` | `engineering-workflow-v2.2.0` |
-| `visual-foundation` | `0.4.0` | `skills/visual-foundation/VERSION` | `visual-foundation-v0.4.0` |
-| `design-directions` | `0.3.0` | `skills/design-directions/VERSION` | `design-directions-v0.3.0` |
-| `interface-craft` | `0.5.0` | `skills/interface-craft/VERSION` | `interface-craft-v0.5.0` |
-| `adaptive-layout` | `0.4.0` | `skills/adaptive-layout/VERSION` | `adaptive-layout-v0.4.0` |
-| `visual-consistency` | `0.3.0` | `skills/visual-consistency/VERSION` | `visual-consistency-v0.3.0` |
-| `component-architecture` | `0.4.0` | `skills/component-architecture/VERSION` | `component-architecture-v0.4.0` |
-| `tailwind-hygiene` | `0.3.0` | `skills/tailwind-hygiene/VERSION` | `tailwind-hygiene-v0.3.0` |
-| `ux-audit` | `0.4.0` | `skills/ux-audit/VERSION` | `ux-audit-v0.4.0` |
-| `marcozen` | `2.5.0` | `skills/marcozen/VERSION` | `marcozen-v2.5.0` |
-| `tech-cleanup` | `2.0.0` | `skills/tech-cleanup/VERSION` | `tech-cleanup-v2.0.0` |
-| `measurement-tracking` | `0.1.0` | `skills/measurement-tracking/VERSION` | `measurement-tracking-v0.1.0` |
+| `project-blueprint` | `2.2.1` | `skills/project-blueprint/VERSION` | `project-blueprint-v2.2.1` |
+| `engineering-workflow` | `2.2.1` | `skills/engineering-workflow/VERSION` | `engineering-workflow-v2.2.1` |
+| `visual-foundation` | `0.4.1` | `skills/visual-foundation/VERSION` | `visual-foundation-v0.4.1` |
+| `design-directions` | `0.3.1` | `skills/design-directions/VERSION` | `design-directions-v0.3.1` |
+| `interface-craft` | `0.5.1` | `skills/interface-craft/VERSION` | `interface-craft-v0.5.1` |
+| `adaptive-layout` | `0.4.1` | `skills/adaptive-layout/VERSION` | `adaptive-layout-v0.4.1` |
+| `visual-consistency` | `0.3.1` | `skills/visual-consistency/VERSION` | `visual-consistency-v0.3.1` |
+| `component-architecture` | `0.4.1` | `skills/component-architecture/VERSION` | `component-architecture-v0.4.1` |
+| `tailwind-hygiene` | `0.3.1` | `skills/tailwind-hygiene/VERSION` | `tailwind-hygiene-v0.3.1` |
+| `ux-audit` | `0.4.1` | `skills/ux-audit/VERSION` | `ux-audit-v0.4.1` |
+| `marcozen` | `2.5.1` | `skills/marcozen/VERSION` | `marcozen-v2.5.1` |
+| `tech-cleanup` | `2.0.1` | `skills/tech-cleanup/VERSION` | `tech-cleanup-v2.0.1` |
+| `measurement-tracking` | `0.1.1` | `skills/measurement-tracking/VERSION` | `measurement-tracking-v0.1.1` |
 
 Consultar una versión instalada y compararla con el repositorio canónico:
 
@@ -417,6 +424,8 @@ skills/
 ```
 
 Cada `SKILL.md` contiene el comportamiento esencial de la skill; `references/` el conocimiento especializado que solo se consulta cuando corresponde; `scripts/` las operaciones deterministas; y `evals/` los casos que validan decisiones, no recitado de procedimiento. No todas las skills necesitan todas las carpetas.
+
+El agente lee la `description` de todas las skills al iniciar cada sesión y el `SKILL.md` completo cada vez que activa una. Por eso la `description` se mantiene en 300–400 caracteres —qué hace, cuándo usarla, una o dos frases que la activan y los límites nombrando solo la otra skill— y el desarrollo largo de una regla vive en `references/`, con un resumen y el enlace en el `SKILL.md`.
 
 ---
 
