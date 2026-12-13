@@ -1,18 +1,11 @@
 ---
 name: visual-consistency
 description: >-
-  Revisa una interfaz ya renderizada y detecta las desviaciones visuales respecto de lo que este
-  producto decidió ser. Es la revisión visual cotidiana: rápida, perceptual y de solo lectura.
-  Úsala para mirar una pantalla y decir qué está mal; para comparar lo construido contra un
-  mockup, una captura aprobada o `docs/ui-system.md`; para comparar varias pantallas entre sí y
-  encontrar la que se salió del sistema; y para revisar jerarquía, composición, escala
-  tipográfica, pesos, gaps, padding, márgenes, alineación, anchos, color, radius, bordes,
-  sombras y densidad. Dispara con "algo se ve raro acá", "revisa esta pantalla", "esto quedó
-  inconsistente", "compáralo con la referencia", "revisa tipografías y espacios", "¿esto está
-  listo para mostrárselo al cliente?", "estas pantallas no parecen del mismo sistema". No la uses
-  para construir o corregir la interfaz, para auditar en profundidad la experiencia de un usuario
-  en una tarea, para explorar direcciones visuales no decididas ni para escribir las reglas del
-  proyecto.
+  Revisa una interfaz renderizada y detecta sus desviaciones visuales respecto del sistema, un
+  mockup o docs/ui-system.md: jerarquía, tipografía, espaciado, color, radius y densidad.
+  Revisión rápida y de solo lectura. Dispara con "algo se ve raro acá" o "revisa esta pantalla".
+  Para corregir, interface-craft; para auditar la tarea del usuario, ux-audit; para escribir
+  reglas, visual-foundation.
 ---
 
 # Visual Consistency
@@ -78,6 +71,10 @@ todos**: se abre la sección del defecto que ya observaste.
 - **Comparar varias pantallas** entre sí y encontrar cuál se salió del sistema.
 - Comparar una pantalla contra un **mockup, una captura aprobada o `ui-system.md`**.
 
+Frases que la activan: "algo se ve raro acá", "revisa esta pantalla", "esto quedó
+inconsistente", "compáralo con la referencia", "revisa tipografías y espacios", "¿esto está listo
+para mostrárselo al cliente?", "estas pantallas no parecen del mismo sistema".
+
 ## Cuándo no usarla
 
 - Para **construir o corregir**: eso es `interface-craft`, y la revisión termina antes.
@@ -103,20 +100,10 @@ hallazgo en una auditoría profunda. Se nombra, se deriva y sigues.
 
 ## Convivencia con skills de craft externas
 
-El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
-visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
-otra altura.
-
-```text
-esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
-craft externo    aporta criterio visual dentro de ese alcance
-```
-
-Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
-Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
-congelado deja de estarlo.
-
-**Cuando las dos están activas:**
+Junto a esta skill suele haber skills externas de criterio visual —`impeccable` es la habitual—.
+Están a otra altura: **esta skill decide alcance, qué se preserva, qué se valida y cómo se
+entrega; el craft externo aporta criterio dentro de ese alcance.** Sin esa distinción gana la
+descripción más ancha y el proceso se improvisa. Cuando las dos están activas:
 
 - **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
   de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
@@ -131,8 +118,7 @@ congelado deja de estarlo.
   puede afinar el diagnóstico, no convertirlo en una edición. Tampoco cambia contra qué se juzga
   —la desviación se mide contra el sistema de este producto, no contra la guideline externa—.
 
-Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
-del proyecto, no skills que reclamen el flujo.
+Las bibliotecas de componentes (`shadcn` y similares) son herramientas del proyecto, no skills.
 
 ---
 

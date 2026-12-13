@@ -1,16 +1,11 @@
 ---
 name: tailwind-hygiene
 description: >-
-  Normaliza y limpia el uso de Tailwind preservando exactamente el resultado visual y funcional.
-  Úsala cuando la misma decisión está escrita de varias formas (`p-[24px]`, `p-6`,
-  `px-[24px] py-[24px]`); cuando conviven utilidades redundantes o contradictorias
-  (`rounded-md rounded-lg`, `hidden flex`, `px-4 px-6`) y ya no está claro qué regla produce el
-  resultado; cuando un `className` acumuló concatenaciones ilegibles; y cuando el theme, las CSS
-  variables y el uso real divergieron. Dispara con "normaliza estas clases", "saca los arbitrary
-  values", "estas clases se contradicen", "este className es ilegible". No la uses para cambiar
-  cómo se ve algo, para arreglar responsive roto, para consolidar componentes repetidos, para
-  crear tokens nuevos, para migrar Tailwind de versión ni para eliminar código sin uso: si el
-  render cambia, dejó de ser higiene.
+  Normaliza y limpia clases de Tailwind sin cambiar el resultado visual ni funcional: valores
+  duplicados, utilidades contradictorias, className ilegibles y theme divergente. Dispara con
+  "normaliza estas clases" o "estas clases se contradicen". Si el render cambia, ya no es
+  higiene: para cambiar cómo se ve, interface-craft; para responsive, adaptive-layout; para
+  componentes, component-architecture.
 ---
 
 # Tailwind Hygiene
@@ -68,22 +63,28 @@ entero**: se abre la sección de las clases que tienes en alcance.
 
 ---
 
+## Cuándo usarla
+
+- La misma decisión está **escrita de varias formas** (`p-[24px]`, `p-6`,
+  `px-[24px] py-[24px]`).
+- Conviven utilidades **redundantes o contradictorias** (`rounded-md rounded-lg`,
+  `hidden flex`, `px-4 px-6`) y ya no está claro qué regla produce el resultado.
+- Un `className` acumuló **concatenaciones ilegibles**.
+- El theme, las CSS variables y el uso real **divergieron**.
+
+Frases que la activan: "normaliza estas clases", "saca los arbitrary values", "estas clases se
+contradicen", "este className es ilegible".
+
+No la uses para cambiar cómo se ve algo, arreglar responsive roto, consolidar componentes
+repetidos, crear tokens nuevos, migrar Tailwind de versión ni eliminar código sin uso
+(`tech-cleanup`): si el render cambia, dejó de ser higiene.
+
 ## Convivencia con skills de craft externas
 
-El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
-visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
-otra altura.
-
-```text
-esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
-craft externo    aporta criterio visual dentro de ese alcance
-```
-
-Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
-Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
-congelado deja de estarlo.
-
-**Cuando las dos están activas:**
+Junto a esta skill suele haber skills externas de criterio visual —`impeccable` es la habitual—.
+Están a otra altura: **esta skill decide alcance, qué se preserva, qué se valida y cómo se
+entrega; el craft externo aporta criterio dentro de ese alcance.** Sin esa distinción gana la
+descripción más ancha y el proceso se improvisa. Cuando las dos están activas:
 
 - **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
   de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
@@ -98,8 +99,7 @@ congelado deja de estarlo.
   skill de craft propondría aquí deja de ser higiene: se declara como hallazgo y se deriva a
   `interface-craft`. Si el render cambia, se revierte.
 
-Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
-del proyecto, no skills que reclamen el flujo.
+Las bibliotecas de componentes (`shadcn` y similares) son herramientas del proyecto, no skills.
 
 ---
 

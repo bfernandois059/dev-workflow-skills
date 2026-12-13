@@ -1,19 +1,11 @@
 ---
 name: measurement-tracking
 description: >-
-  Integra, audita y corrige la medición de un sitio o app —Google Analytics, Meta Pixel, Google
-  Ads y etiquetas equivalentes— bajo una sola arquitectura: el sitio publica eventos en un
-  dataLayer y Google Tag Manager decide qué plataforma recibe qué, con el consentimiento como
-  condición. Úsala para instalar medición en un sitio que no la tiene; para agregar una
-  plataforma o una conversión nueva; para revisar un repositorio donde la medición se instaló
-  directa con `gtag` o `fbq`, en paralelo a GTM o sin consentimiento; para diagnosticar vistas
-  de página o conversiones duplicadas; y para migrar a GTM sin perder histórico ni dejar dos
-  emisores activos. Sirve para cualquier stack: Next, Astro, WordPress, builders o HTML propio.
-  Dispara con "integra Google Analytics", "agrega el pixel de Meta", "configura la conversión de
-  Google Ads", "mide los leads", "instala Tag Manager", "GA4 está duplicando vistas", "revisa
-  cómo está instalada la analítica", "pasa esto a GTM". No la uses para analizar datos ya
-  medidos ni armar reportes, para diseñar campañas, ni para server-side tracking o Conversions
-  API salvo que la tarea lo pida explícitamente.
+  Integra, audita y corrige la medición —GA4, Meta Pixel, Google Ads— con un dataLayer y Google
+  Tag Manager, y el consentimiento como condición. Úsala para instalar medición, sumar una
+  conversión, migrar gtag/fbq directos a GTM o diagnosticar vistas duplicadas. Dispara con
+  "integra Google Analytics" o "agrega el pixel de Meta". No analiza datos, no diseña campañas
+  ni hace server-side salvo pedido.
 ---
 
 # Measurement Tracking
@@ -44,6 +36,12 @@ etiquetas, y no como una suma de snippets.
   datos personales en URLs, tráfico de desarrollo o previews.
 - **Diagnosticar** vistas de página o conversiones duplicadas o ausentes.
 - **Migrar** una integración directa a dataLayer + GTM.
+
+Sirve para cualquier stack: Next, Astro, WordPress, builders o HTML propio.
+
+Frases que la activan: "integra Google Analytics", "agrega el pixel de Meta", "configura la
+conversión de Google Ads", "mide los leads", "instala Tag Manager", "GA4 está duplicando vistas",
+"revisa cómo está instalada la analítica", "pasa esto a GTM".
 
 ## Cuándo no usarla
 

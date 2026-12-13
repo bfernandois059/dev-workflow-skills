@@ -2,6 +2,57 @@
 
 Los cambios relevantes de las skills se registran en este archivo.
 
+## [0.10.0] - 2026-12-13
+
+### Descripciones cortas y cuerpos más livianos
+
+El agente lee todas las descripciones al iniciar cada sesión, y cuando no caben las corta. Con
+descripciones de entre 900 y 1.600 caracteres, algunas quedaban reducidas a su primera palabra:
+`component-architecture` aparecía solo como "Detecta…", sin decir cuándo usarla. Además, al
+cargarse, las skills más pesadas ocupaban entre 29 y 40 mil caracteres, y como las visuales se
+derivan entre sí, una sola tarea podía sumar dos o tres.
+
+#### Changed
+
+- **Las trece `description` bajan a 370–425 caracteres**: qué hace, cuándo usarla, una o dos
+  frases que la activan y los límites solo con el nombre de la otra skill. Las listas completas de
+  "dispara con" y "no la uses para" pasan al cuerpo, a `## Cuándo usarla` o a la sección
+  equivalente que ya existía. Ninguna regla de activación se perdió: cambió de lugar.
+- **Las siete skills más pesadas mueven su desarrollo a `references/`**, que la skill abre solo
+  cuando la tarea lo necesita. El `SKILL.md` conserva el encabezado de cada sección movida con un
+  resumen operativo y el enlace; el texto original pasa sin cambios a la referencia.
+  - `marcozen` 40,2k → 32,3k: remediación de la Fase 2, listas de controles de pre-producción
+    por nivel, plantilla del informe y puntaje, en `references/audit-workflow.md`. La regla de oro
+    y los veredictos se quedan en el `SKILL.md`.
+  - `interface-craft` 35,1k → 27,1k: modos de fallo, herramientas y librerías, componentes y
+    estructura del documento, en `references/craft-practices.md`.
+  - `ux-audit` 34,5k → 25,6k: evidencia, costo a la tarea y tipos de producto, en
+    `references/audit-practices.md`.
+  - `adaptive-layout` 31,2k → 23,9k: qué sobrevive, continuidad de estado, viewport y contenedor,
+    tablas, navegación, media y herramientas, en `references/adaptive-decisions.md`.
+  - `component-architecture` 30,3k → 24,5k: reutilización, variantes y composición, lógica,
+    estado y dependencias, y migración por consumidor, en
+    `references/consolidation-practices.md`.
+  - `engineering-workflow` 30,5k → 26,2k: estrategia de capacidad, tareas en paralelo y las
+    reglas por dominio sensible (datos, auth, superficie, configuración externa, emails, PDFs),
+    en `references/workflow-details.md`.
+  - `project-blueprint` 30,1k → 23,3k: normalización de blueprint heredado, dominios y
+    principios de decisión, páginas de sistema y criterios de cada artefacto, en
+    `references/blueprint-details.md`. El modelo de acceso y registro se queda en el `SKILL.md`.
+- `## Convivencia con skills de craft externas` se acorta en las ocho skills que la llevan: la
+  introducción pasa a un párrafo y las reglas se mantienen completas.
+- `docs/visual-skills-architecture.md` suma la regla de autoría de la `description` (300–400
+  caracteres) y nombra las referencias nuevas. `docs/agent-skills-catalog.md` se regenera.
+
+#### Versiones
+
+- `adaptive-layout` `0.4.0` → `0.4.1` · `component-architecture` `0.4.0` → `0.4.1` ·
+  `design-directions` `0.3.0` → `0.3.1` · `engineering-workflow` `2.2.0` → `2.2.1` ·
+  `interface-craft` `0.5.0` → `0.5.1` · `marcozen` `2.5.0` → `2.5.1` · `measurement-tracking`
+  `0.1.0` → `0.1.1` · `project-blueprint` `2.2.0` → `2.2.1` · `tailwind-hygiene` `0.3.0` →
+  `0.3.1` · `tech-cleanup` `2.0.0` → `2.0.1` · `ux-audit` `0.4.0` → `0.4.1` ·
+  `visual-consistency` `0.3.0` → `0.3.1` · `visual-foundation` `0.4.0` → `0.4.1`
+
 ## [0.9.0] - 2026-12-03
 
 ### `measurement-tracking`: medición con dataLayer, Tag Manager y consentimiento

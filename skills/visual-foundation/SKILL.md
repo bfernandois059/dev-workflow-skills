@@ -1,17 +1,11 @@
 ---
 name: visual-foundation
 description: >-
-  Establece y mantiene la fuente de verdad visual operativa de un proyecto en
-  `docs/ui-system.md`, traduciendo marca, referencias aprobadas y evidencia del código a reglas
-  que otros agentes puedan aplicar. Úsala cuando exista marca, mockup o referencia aprobada que
-  nadie tradujo a reglas; cuando el proyecto creció y aparecieron tamaños tipográficos
-  arbitrarios, gaps inconsistentes, paddings sin sistema, colores casi equivalentes, containers
-  divergentes o radius y sombras sin criterio; cuando otra tarea visual necesita un sistema que
-  no existe; o cuando hay que actualizar el sistema visual tras una nueva referencia aprobada.
-  Dispara con "define el sistema visual", "no hay consistencia de espaciados", "cada pantalla
-  usa un tamaño distinto", "documenta los tokens", "actualiza el ui-system". No la uses para
-  diseñar o rediseñar una pantalla concreta, para auditar la interfaz renderizada, ni para
-  inventar una marca que no existe.
+  Crea y mantiene docs/ui-system.md, la fuente de verdad visual del proyecto, traduciendo marca,
+  referencias aprobadas y código a reglas aplicables. Úsala cuando no hay reglas escritas,
+  cuando tipografías, espacios o colores derivaron, o tras una referencia aprobada nueva.
+  Dispara con "define el sistema visual" o "documenta los tokens". No diseña pantallas
+  (interface-craft) ni inventa marca.
 ---
 
 # Visual Foundation
@@ -75,6 +69,8 @@ Si la respuesta es no:
 - Hay una **referencia aprobada nueva** y `ui-system.md` quedó desactualizado.
 - En `design-directions` se aprobó formalmente una dirección y corresponde registrar sus **invariantes transferibles**.
 
+Frases que la activan: "define el sistema visual", "no hay consistencia de espaciados", "cada pantalla usa un tamaño distinto", "documenta los tokens", "actualiza el ui-system".
+
 ## Cuándo no usarla
 
 - Para **diseñar o rediseñar una pantalla** concreta. Eso es `interface-craft`.
@@ -90,20 +86,10 @@ Si la respuesta es no:
 
 ## Convivencia con skills de craft externas
 
-El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
-visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
-otra altura.
-
-```text
-esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
-craft externo    aporta criterio visual dentro de ese alcance
-```
-
-Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
-Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
-congelado deja de estarlo.
-
-**Cuando las dos están activas:**
+Junto a esta skill suele haber skills externas de criterio visual —`impeccable` es la habitual—.
+Están a otra altura: **esta skill decide alcance, qué se preserva, qué se valida y cómo se
+entrega; el craft externo aporta criterio dentro de ese alcance.** Sin esa distinción gana la
+descripción más ancha y el proceso se improvisa. Cuando las dos están activas:
 
 - **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
   de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
@@ -119,8 +105,7 @@ congelado deja de estarlo.
   código ya decidieron. Una preferencia externa puede quedar como `Pendiente de validar`, nunca
   como regla activa.
 
-Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
-del proyecto, no skills que reclamen el flujo.
+Las bibliotecas de componentes (`shadcn` y similares) son herramientas del proyecto, no skills.
 
 ---
 

@@ -2,23 +2,10 @@
 name: interface-craft
 description: >-
   Diseña, rediseña e implementa una interfaz concreta —pantalla, sección, flujo o bloque— con
-  criterio visual y dentro del alcance funcional solicitado. Úsala para construir una pantalla o
-  sección nueva; para rehacer una que se ve genérica, plana o desordenada; para traducir un
-  mockup o una referencia aprobada a interfaz real; para resolver jerarquía, composición,
-  densidad, tipografía, spacing, color, estados o visualización de datos de una vista concreta;
-  para corregir la experiencia de una vista —incluidos los hallazgos de una auditoría UX— sin
-  perder interacciones, calidad visual ni estructura de código; para que el marcado quede
-  semántico y mantenible por una persona —o corregir uno que es solo `div`— en cualquier stack,
-  de Next o Astro a WordPress o un builder visual; y para decidir entre construir a
-  mano o usar una librería de gráficos, motion, tablas o primitives accesibles. Sirve tanto para
-  sitios comerciales y e-commerce como para dashboards, intranets, CRM, sistemas internos,
-  herramientas operacionales y paneles de administración. Dispara con "rediseña este hero",
-  "esta pantalla se ve genérica", "todos los KPI pesan igual", "no sé dónde mirar", "agrega un
-  gráfico de evolución", "mejora esta vista del CRM", "mejora el UX de este formulario", "aplica
-  los hallazgos de la auditoría", "implementa esta sección", "son puros div", "corrige la
-  semántica". No la uses para explorar direcciones
-  visuales todavía no decididas, para revisar sin construir, para adaptar responsive una interfaz
-  existente, para consolidar componentes repetidos ni para normalizar clases de Tailwind.
+  criterio visual, marcado semántico y dentro del alcance pedido, en cualquier stack. Úsala para
+  construir una vista, rehacer una genérica, traducir un mockup o aplicar hallazgos de ux-audit.
+  Dispara con "rediseña este hero" o "esta pantalla se ve genérica". Para explorar opciones,
+  design-directions; para responsive, adaptive-layout.
 ---
 
 # Interface Craft
@@ -71,6 +58,18 @@ tarea**: se abre la sección del problema que tienes delante.
   tratamiento, estados, visualización de datos.
 - **Corregir la experiencia** de una vista: orden, feedback, affordance, estados, fricción —por
   pedido directo ("mejora el UX de esto") o aplicando hallazgos de `ux-audit`.
+- Dejar el **marcado semántico** y mantenible por una persona —o corregir uno que es solo
+  `div`— en cualquier stack, de Next o Astro a WordPress o un builder visual.
+- Decidir entre **construir a mano o usar una librería** de gráficos, motion, tablas o
+  primitives accesibles.
+
+Sirve tanto para sitios comerciales y e-commerce como para dashboards, intranets, CRM, sistemas
+internos, herramientas operacionales y paneles de administración.
+
+Frases que la activan: "rediseña este hero", "esta pantalla se ve genérica", "todos los KPI pesan
+igual", "no sé dónde mirar", "agrega un gráfico de evolución", "mejora esta vista del CRM",
+"mejora el UX de este formulario", "aplica los hallazgos de la auditoría", "implementa esta
+sección", "son puros div", "corrige la semántica".
 
 ## Cuándo no usarla
 
@@ -87,20 +86,10 @@ tarea**: se abre la sección del problema que tienes delante.
 
 ## Convivencia con skills de craft externas
 
-El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
-visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
-otra altura.
-
-```text
-esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
-craft externo    aporta criterio visual dentro de ese alcance
-```
-
-Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
-Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
-congelado deja de estarlo.
-
-**Cuando las dos están activas:**
+Junto a esta skill suele haber skills externas de criterio visual —`impeccable` es la habitual—.
+Están a otra altura: **esta skill decide alcance, qué se preserva, qué se valida y cómo se
+entrega; el craft externo aporta criterio dentro de ese alcance.** Sin esa distinción gana la
+descripción más ancha y el proceso se improvisa. Cuando las dos están activas:
 
 - **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
   de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
@@ -115,8 +104,7 @@ congelado deja de estarlo.
   alcance; no agrega pantallas, campos ni capacidades que nadie pidió, y no autoriza a mover las
   dimensiones que esta tarea declaró congeladas.
 
-Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
-del proyecto, no skills que reclamen el flujo.
+Las bibliotecas de componentes (`shadcn` y similares) son herramientas del proyecto, no skills.
 
 ---
 
@@ -303,56 +291,17 @@ detalle es maquillaje.
 
 ## Los tres modos de fallo
 
-### Diseño tímido
+Tres fallos, con sus señales en
+[`references/craft-practices.md`](references/craft-practices.md#los-tres-modos-de-fallo):
 
-Señales: se toca solo `padding` y `radius`; se sube un `font-weight` y se declara resuelta la
-jerarquía; se evita crear un componente porque "son más líneas"; se deja la composición original
-intacta aunque sea la causa del problema.
-
-**Alcance funcional y ambición visual son dimensiones distintas.** Mantener acotado *qué hace* la
-pantalla no obliga a mantener tímido *cómo se ve*.
-
-La ambición aplica **al eje que la tarea mueve**. Conservar las interacciones y la estructura
-durante un rediseño visual no es timidez: timidez es no resolver lo que se pidió.
-
-### Mejora con pérdida
-
-Señales: el diff elimina `hover:`, `transition`, `onKeyDown` o `aria-*` que nadie mencionó; el
-archivo fue reescrito completo para un cambio localizado; componentes renombrados, movidos o
-fusionados sin que la tarea lo pidiera; una corrección de experiencia que de paso cambió
-tipografía, colores o spacing; estilos del sistema reemplazados por valores nuevos; un estado
-(loading, error, vacío) que existía y ya no se renderiza.
-
-La causa casi nunca es una mala decisión: es **no haber hecho la línea base**.
-
-### Diseño genérico
-
-Antes de implementar o comprometer una composición, aplica la **prueba de genericidad** (*Genericity test*):
-
-> **Si reemplazo el contenido por el de otro producto completamente distinto, ¿esta composición seguiría funcionando prácticamente igual?**
-
-Si la respuesta es sí, comprueba qué parte de la estructura está justificada por el contenido, la tarea o el producto actual. Que un patrón sea reutilizable no lo vuelve incorrecto; el problema aparece cuando ninguna decisión relevante responde al caso concreto. Pregúntate: *¿estoy usando esta estructura porque responde a esta tarea o porque es el patrón más fácil de generar?*
-
-Combinaciones que delatan la fórmula cuando aparecen **sin justificación**: todo dentro de
-tarjetas; tarjetas dentro de tarjetas; radius excesivo; sombras decorativas constantes; gradientes
-gratuitos; blobs y decoraciones sin función; badges innecesarios; icono + título + texto repetido
-en cada sección; títulos gigantes con poco contenido; grillas perfectamente simétricas para
-contenido que no lo es; cada bloque con su propia superficie; CTA repetidos; labels pequeños en
-mayúsculas por todas partes; interfaz excesivamente aireada en una aplicación de alta densidad.
-
-**Ninguno está prohibido.** Todos son correctos cuando cumplen una función. Lo que se prohíbe es
-usarlos como relleno de una decisión que no se tomó.
-
-> **Los patrones familiares son útiles; la composición genérica no es familiaridad.**
-
-La alternativa no es originalidad por sí misma. Es **composición propia del problema**: asimetría cuando el
-contenido es asimétrico, contraste de escala cuando hay algo dominante, ritmo editorial cuando hay
-narrativa, disclosure cuando hay profundidad, agrupaciones desiguales cuando los grupos son
-desiguales, espacio de descanso cuando hace falta respirar, densidad intencional cuando el trabajo
-es comparar.
-
-La creatividad se justifica si mejora comprensión, prioridad, carácter, diferenciación, percepción
-de calidad o facilidad de uso. Si no mejora ninguna, es ruido.
+- **Diseño tímido:** tocar solo `padding` y `radius` cuando el problema es la composición.
+  Alcance funcional y ambición visual son dimensiones distintas; la ambición aplica al eje que
+  la tarea mueve.
+- **Mejora con pérdida:** el diff elimina `hover:`, `transition`, `onKeyDown` o `aria-*` que nadie
+  mencionó, o reescribe el archivo entero. La causa casi siempre es no haber hecho la línea base.
+- **Diseño genérico:** antes de comprometer una composición, la prueba de genericidad —*si
+  reemplazo el contenido por el de otro producto, ¿esto seguiría funcionando igual?*—. Ningún
+  patrón está prohibido; se prohíbe usarlo como relleno de una decisión que no se tomó.
 
 ---
 
@@ -376,121 +325,47 @@ No diseñes una intranet como una landing, ni una landing como un panel de admin
 ## Herramientas y librerías
 
 > **Minimizar dependencias es una restricción válida; minimizar la calidad de implementación no lo es.**
-> **Agregar una librería donde el código nativo es más simple es igualmente una mala decisión.**
 
-La cantidad mínima de código no es un objetivo de diseño. El objetivo es la solución más
-simple, sólida y mantenible que entregue el resultado esperado.
-
-Antes de construir a mano una capacidad: **inspecciona qué usa ya el proyecto** → reutilízalo si
-es adecuado → si no existe, evalúa una dependencia estándar y mantenida cuando resuelva mejor el
-problema.
-
-| Necesidad | Construir a mano | Usar librería |
-|---|---|---|
-| Gráficos | Visuales simples, iconografía, formas específicas, un sparkline controlado | Ejes, escalas, tooltips, leyendas, series múltiples, interacción, accesibilidad, zoom/pan |
-| Motion | Transiciones y hover con CSS | Gestos, secuencias coordinadas, estados de entrada/salida orquestados |
-| Primitives accesibles | — | Focus trapping, navegación por teclado, portals, dialogs, menus, combobox, tooltips sofisticados |
-| Tablas | Listado simple con orden fijo | Sorting, filtering, paginación, selección, resizing, columnas configurables |
-
-Dos reglas de corte, en las dos direcciones:
-
-- **No reimplementes a mano lo que una librería ya presente resuelve bien.** Dibujar un gráfico
-  complejo en SVG o escribir cientos de líneas de CSS/JS para evitar una dependencia que el proyecto
-  ya tiene no es austeridad: es fragilidad con más trabajo.
-- **No agregues una dependencia por una operación trivial.** Debe reducir complejidad real, no
-  trasladarla. Si el proyecto ya tiene una solución para eso, se usa esa y no se introduce una
-  segunda.
-- **Las librerías no autorizan un rediseño técnico transversal.** Resolver una vista concreta con una
-  librería adecuada no autoriza a migrar el resto de las pantallas del proyecto ni a reescribir
-  soluciones existentes fuera del alcance asignado.
-
-Cuando agregues una dependencia, justifícala en una línea —qué resuelve, qué alternativa se
-descartó— y respeta la política de dependencias de `engineering-workflow`.
+Inspecciona qué usa ya el proyecto → reutilízalo → si no existe, evalúa una dependencia estándar
+y mantenida. No reimplementes a mano lo que una librería presente resuelve bien, no agregues una
+dependencia por algo trivial, y una librería no autoriza migrar otras pantallas. Justifica cada
+dependencia en una línea. La tabla de cuándo construir a mano y cuándo usar librería (gráficos,
+motion, primitives, tablas) está en
+[`references/craft-practices.md`](references/craft-practices.md#herramientas-y-librerías).
 
 ---
 
 ## Componentes
 
-Puedes crear los componentes que la interfaz actual necesite. **No optimices por número de
-archivos ni por número de líneas.**
-
-Cuatro errores simétricos, todos fuera de criterio:
-
-- evitar un componente porque "son más líneas";
-- construir una página monolítica para no crear archivos;
-- extraer todo a microcomponentes sin responsabilidad propia;
-- iniciar una refactorización transversal que nadie pidió.
-
-Si al implementar descubres que el patrón se repite en muchas pantallas y merece consolidación
-general: **resuelve bien tu alcance, señala el patrón y deriva la consolidación a
-`component-architecture`.** No amplíes el PR de producto por iniciativa propia.
-
-Crear componentes para lo que la interfaz **nueva** necesita es parte del trabajo. Reorganizar
-los que ya existían es estructura, y tiene [presupuesto propio](#editar-sobre-lo-existente).
+Crea los componentes que la interfaz nueva necesite, sin optimizar por número de archivos
+ni de líneas, y sin extraer microcomponentes ni abrir una refactorización transversal. Si el
+patrón se repite en muchas pantallas: resuelve tu alcance, señálalo y deriva a
+`component-architecture`. Reorganizar componentes existentes es estructura y tiene
+[presupuesto propio](#editar-sobre-lo-existente). Detalle en
+[`references/craft-practices.md`](references/craft-practices.md#componentes).
 
 ---
 
 ## Estructura del documento
 
-La interfaz se ve en el render, pero se mantiene en el marcado. Un resultado visualmente
-impecable que solo un agente puede editar —todo `div`, sin encabezados, sin párrafos, secciones
-que se rompen al mover una— traslada el costo a la próxima persona que abra el archivo o el
-builder.
-
 > **El contenido lleva el elemento que dice qué es; la presentación puede usar los envoltorios que necesite.**
 
-Esto no limita la composición. Un diseño ambicioso puede necesitar capas, overlays y wrappers;
-lo que se decide aquí es **qué elemento recibe cada nodo**, no cuántos nodos tiene el diseño.
+No limita la composición: decide qué elemento recibe cada nodo, no cuántos nodos tiene el diseño.
 
-- **Contenido → elemento con significado.** Regiones con `header`, `nav`, `main`, `section`,
-  `aside`, `footer`; unidades autónomas —una card de producto, una entrada, un testimonio— con
-  `article`; títulos con `h1`–`h6`; texto corrido con `p`; colecciones con `ul`/`ol`; imagen con
-  leyenda con `figure`/`figcaption`; acciones con `button`; navegación con `a`. Una `section`
-  tiene un encabezado que la nombra; si no lo tiene, probablemente es un `div`.
-- **Presentación → `div` o `span`, sin culpa.** Capas de fondo, overlays, wrappers de grid o de
-  motion, decoraciones. La decoración sin contenido no se anuncia a tecnologías de asistencia
-  (`aria-hidden`, `alt=""`).
-- **Encabezados por estructura, no por tamaño.** Un `h1` por página y niveles sin saltos dentro
-  de cada región. Si un título debe verse más chico, se estiliza; no se baja a `h4`. Un texto que
-  se ve grande pero no titula nada no es un encabezado.
-- **Cada sección se sostiene sola.** Mover, ocultar o eliminar una sección no rompe ni desplaza a
-  las demás. Lo que lo impide: márgenes negativos que montan una sección sobre la vecina,
-  posicionamiento absoluto anclado a otra sección, selectores que cruzan secciones (`+`, `~`,
-  `:nth-child` sobre secciones), `z-index` entrelazados, espaciado entre secciones que solo
-  funciona en un orden. Cuando el diseño pide un solape entre bloques, se construye dentro de un
-  contenedor que lo declara, no repartido entre dos secciones.
-- **Anidar solo lo que la presentación necesita.** Un envoltorio existe porque aporta layout,
-  superficie o comportamiento. Si al quitarlo el render no cambia, sobra.
-- **Nombres solo donde hacen falta.** Lleva nombre propio —clase, id, etiqueta en el builder— el
-  elemento que necesita estilo o comportamiento propio, y se nombra por su **rol en el
-  componente**, no por su ruta en la página: `card__title`, no
-  `home-features-grid-card-content-title`. Con la convención del proyecto —BEM u otra—, un nivel
-  de elemento basta; un envoltorio que solo agrupa no necesita nombre. Donde el stack estiliza con
-  utilidades en el marcado, no se inventan nombres.
-- **Reutilizar antes de crear.** Un valor o patrón que se repite usa el mecanismo de reutilización
-  del proyecto —tokens, variables, clases compartidas, componentes—, y antes de construir se
-  revisa qué existe. Estilar cada elemento por separado con valores directos es la misma
-  dispersión que [respetar el sistema](#respetar-el-sistema-no-significa-copiar-lo-que-hay)
-  prohíbe, solo que más difícil de ver.
+- Contenido → elemento con significado (`header`, `nav`, `main`, `section` con encabezado,
+  `article`, `h1`–`h6`, `p`, `ul`/`ol`, `figure`, `button`, `a`); presentación → `div`/`span`.
+- Encabezados por estructura, no por tamaño: un `h1` por página, sin saltos de nivel.
+- Cada sección se sostiene sola: moverla u ocultarla no desplaza a las demás; un solape vive en
+  un contenedor que lo declara.
+- Anidar solo lo que el render necesita; nombrar por rol en el componente (`card__title`), no
+  por ruta en la página; reutilizar tokens, clases y componentes antes de crear.
+- **El stack decide cómo, no qué:** si la plataforma tiene skills, documentación o convenciones
+  propias, se siguen para el cómo; la convención existente del proyecto se continúa; lo que el
+  stack no deja expresar se declara en la entrega.
 
-### El stack decide cómo, no qué
-
-Estos principios no dependen del stack: son HTML y criterio de mantenimiento, y valen igual en
-Next, Astro, WordPress o un builder visual. Lo que depende del stack es **cómo** se expresan:
-dónde viven los tokens, cómo se nombran las clases, qué es un componente, cómo se elige la
-etiqueta de un elemento.
-
-- **Si el stack o la plataforma tiene sus propias skills, documentación o convenciones**, se
-  cargan y se siguen para el cómo. Esta skill no las reemplaza ni inventa reglas de una
-  herramienta que no documenta.
-- **Si el proyecto ya tiene una convención** de nombres o de estilo, se continúa: es parte de la
-  estructura que se [preserva](#qué-eje-mueve-la-tarea-y-qué-se-preserva). Si el usuario pide una
-  —BEM, por ejemplo—, se aplica con el criterio de arriba.
-- **Lo que el stack no puede expresar** se declara en la entrega en vez de resolverse con un
-  atajo: una herramienta que no deja elegir la etiqueta de un bloque, una librería que fuerza
-  wrappers.
-
-Pruebas y señales de falla en
+Desarrollo completo en
+[`references/craft-practices.md`](references/craft-practices.md#estructura-del-documento);
+pruebas y señales de falla en
 [`references/craft-criteria.md`](references/craft-criteria.md#estructura-y-marcado).
 
 ---

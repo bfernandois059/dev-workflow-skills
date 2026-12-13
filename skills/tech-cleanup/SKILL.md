@@ -1,18 +1,11 @@
 ---
 name: tech-cleanup
 description: >-
-  Tech Cleanup detecta código, archivos, dependencias y assets sin uso, y produce un plan
-  de eliminación segura clasificado por riesgo. Úsala SIEMPRE que el usuario quiera limpiar
-  deuda técnica en un sitio, app o repositorio ya en producción o a punto de estarlo:
-  código muerto, componentes sin uso, rutas obsoletas, imágenes/assets duplicados o sin
-  referencias, dependencias innecesarias, scripts sin uso, tests obsoletos, configuraciones
-  duplicadas, variables de entorno abandonadas o documentación desactualizada. Dispara con
-  frases como "limpia el proyecto", "hay código muerto", "elimina lo que no se usa",
-  "reduce el bundle", "poda el repo de basura técnica", "auditoría de código sin uso",
-  "encuentra archivos huérfanos", "dependencias que no se usan" o cuando el sitio lleva
-  tiempo en producción y ha ido acumulando desorden. No la uses para auditar orden general,
-  ramas o gobernanza (usa marcozen) ni para definir arquitectura de un proyecto nuevo (usa
-  project-blueprint).
+  Detecta código, archivos, dependencias y assets sin uso y produce un plan de eliminación
+  segura clasificado por riesgo y respaldado por evidencia. Úsala para limpiar deuda técnica en
+  un repositorio en producción o por salir. Dispara con "hay código muerto", "elimina lo que no
+  se usa" o "reduce el bundle". Para gobernanza y ramas, marcozen; para arquitectura nueva,
+  project-blueprint.
 ---
 
 # Tech Cleanup
@@ -35,6 +28,8 @@ El objetivo NO es borrar la mayor cantidad posible de archivos, sino dejar el pr
 - Antes de entregar un repositorio a otro equipo o agente de IA para evitar transferir desorden técnico.
 - Cuando el bundle o tiempo de compilación excede lo esperado por dependencias o recursos huérfanos.
 - Como mantenimiento técnico periódico a nivel de código y assets (complemento a la gobernanza de `marcozen`).
+
+Frases que la activan: "limpia el proyecto", "hay código muerto", "elimina lo que no se usa", "reduce el bundle", "poda el repo de basura técnica", "auditoría de código sin uso", "encuentra archivos huérfanos", "dependencias que no se usan".
 
 No uses esta skill en proyectos greenfield recién inicializados sin historial de cambios: no existe material que podar.
 
