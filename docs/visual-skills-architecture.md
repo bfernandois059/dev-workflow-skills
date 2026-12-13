@@ -602,6 +602,12 @@ Reglas de autoría:
 - **No repetir el contrato común.** Las reglas de este documento se citan, no se copian.
 - **`SKILL.md` deliberadamente compacto.** No hay límite artificial de líneas, pero si una regla
   no es necesaria en prácticamente todos los usos de la skill, se evalúa moverla a `references/`.
+- **`description` de 300 a 400 caracteres.** Qué hace, cuándo usarla, una o dos frases que la
+  activan y los límites solo con el nombre de la otra skill ("para responsive,
+  adaptive-layout"). El agente lee todas las descripciones al iniciar cada sesión y las corta
+  cuando no caben: una descripción larga puede dejar a otra reducida a su primera palabra. Las
+  listas de "dispara con" y "no la uses para" van en `## Cuándo usarla` y `## Cuándo no usarla`
+  del cuerpo.
 - **Versión SemVer propia**, igual que el resto de las skills. Una modificación del repositorio
   no obliga a subir la versión de todas: cada skill se versiona según su propio contrato.
 
@@ -620,11 +626,13 @@ Implementado:
   comparabilidad, trade-offs y recomendación, con sus criterios por eje y por tipo de producto en
   `references/direction-criteria.md` y sus evals.
 - `interface-craft` — diseño, rediseño e implementación de una interfaz concreta, con sus
-  criterios por área en `references/craft-criteria.md` y sus evals.
+  criterios por área en `references/craft-criteria.md`, el desarrollo de sus prácticas en
+  `references/craft-practices.md` y sus evals.
 - `visual-consistency` — revisión visual cotidiana de solo lectura sobre la interfaz renderizada,
   con sus criterios por área en `references/visual-review-criteria.md` y sus evals.
 - `adaptive-layout` — adaptación de una interfaz resuelta entre mobile, tablet y desktop, con sus
-  patrones por área en `references/adaptive-patterns.md` y sus evals.
+  patrones por área en `references/adaptive-patterns.md`, sus criterios de decisión en
+  `references/adaptive-decisions.md` y sus evals.
 - `component-architecture` — consolidación de una decisión ya resuelta en una responsabilidad
   compartida, con su criterio por tipo de patrón en `references/component-boundaries.md` y sus
   evals.

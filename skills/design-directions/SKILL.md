@@ -1,20 +1,11 @@
 ---
 name: design-directions
 description: >-
-  Explora caminos visuales realmente distintos antes de comprometerse con uno y construirlo.
-  Úsala cuando la dirección visual todavía no está decidida y existen alternativas materialmente
-  diferentes; cuando la primera idea razonable se convirtió en "la dirección" sin haber
-  considerado otras; cuando alguien pide "opciones" y el riesgo es entregar tres versiones del
-  mismo layout con distinto color; y cuando hay que elegir entre resolver una pantalla de forma
-  editorial, producto-first, guiada por evidencia, orientada a comparar o centrada en la tarea.
-  Sirve para sitios comerciales, e-commerce, dashboards, CRM, intranets y sistemas operacionales.
-  Dispara con "exploremos opciones", "dame direcciones para este hero", "no sabemos si debería
-  sentirse editorial o de producto", "muéstrame caminos distintos". Puede trabajar dentro de un
-  sistema visual o de referencias aprobadas mientras siga habiendo una decisión estructural
-  abierta. No la uses cuando ya existe un mockup o una referencia aprobada que fija
-  suficientemente la dirección de esa pantalla, cuando la tarea es implementar la dirección
-  elegida, cuando el problema es de detalle y no de dirección, ni para inventar una marca que no
-  existe.
+  Explora y compara caminos visuales estructuralmente distintos antes de elegir uno y
+  construirlo. Úsala cuando la dirección de una pantalla aún no está decidida y hay alternativas
+  reales. Dispara con "exploremos opciones" o "dame direcciones para este hero". Si ya hay
+  mockup o referencia aprobada, interface-craft; para reglas del proyecto, visual-foundation. No
+  inventa marca.
 ---
 
 # Design Directions
@@ -62,6 +53,27 @@ se abre la sección de la decisión que está abierta.
 
 ---
 
+## Cuándo usarla
+
+- La dirección visual **todavía no está decidida** y existen alternativas materialmente
+  diferentes.
+- La primera idea razonable se convirtió en "la dirección" **sin haber considerado otras**.
+- Alguien pide **"opciones"** y el riesgo es entregar tres versiones del mismo layout con
+  distinto color.
+- Hay que elegir entre resolver una pantalla de forma **editorial, producto-first, guiada por
+  evidencia, orientada a comparar o centrada en la tarea**.
+
+Sirve para sitios comerciales, e-commerce, dashboards, CRM, intranets y sistemas operacionales.
+Puede trabajar dentro de un sistema visual o de referencias aprobadas mientras siga habiendo una
+decisión estructural abierta.
+
+Frases que la activan: "exploremos opciones", "dame direcciones para este hero", "no sabemos si
+debería sentirse editorial o de producto", "muéstrame caminos distintos".
+
+No la uses cuando un mockup o una referencia aprobada ya fija la dirección de esa pantalla,
+cuando la tarea es implementar la dirección elegida, cuando el problema es de detalle y no de
+dirección, ni para inventar una marca que no existe.
+
 ## Frontera con las demás skills
 
 ```text
@@ -90,20 +102,10 @@ sino si la decisión está tomada.
 
 ## Convivencia con skills de craft externas
 
-El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
-visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
-otra altura.
-
-```text
-esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
-craft externo    aporta criterio visual dentro de ese alcance
-```
-
-Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
-Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
-congelado deja de estarlo.
-
-**Cuando las dos están activas:**
+Junto a esta skill suele haber skills externas de criterio visual —`impeccable` es la habitual—.
+Están a otra altura: **esta skill decide alcance, qué se preserva, qué se valida y cómo se
+entrega; el craft externo aporta criterio dentro de ese alcance.** Sin esa distinción gana la
+descripción más ancha y el proceso se improvisa. Cuando las dos están activas:
 
 - **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
   de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
@@ -118,8 +120,7 @@ congelado deja de estarlo.
   direcciones y no una de ellas. Una guideline externa no reemplaza la tesis de una dirección ni
   reduce el set a variaciones de un mismo camino.
 
-Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
-del proyecto, no skills que reclamen el flujo.
+Las bibliotecas de componentes (`shadcn` y similares) son herramientas del proyecto, no skills.
 
 ---
 

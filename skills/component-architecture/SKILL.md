@@ -1,17 +1,11 @@
 ---
 name: component-architecture
 description: >-
-  Detecta cuándo una decisión visual o funcional ya resuelta debe existir una sola vez y ejecuta
-  esa consolidación sin rediseñar. Úsala cuando el mismo patrón está implementado de varias
-  formas distintas; cuando corregir un detalle obliga a tocar seis archivos; cuando una pantalla
-  reimplementó localmente un componente que el producto ya tiene; cuando un componente compartido
-  acumuló flags de páginas concretas (`isDashboard`, `showExtraBorder`); cuando hay dialogs,
-  tablas o formularios hechos a mano sobre un proyecto que ya usa primitives; y cuando una
-  pantalla se volvió ilegible por microcomponentes que solo reenvían props. Dispara con
-  "esto está copiado en tres pantallas", "hagamos un componente común", "cada card se ve
-  distinta", "ya tenemos un EmptyState", "este Card tiene diez booleanos". No la uses para
-  decidir cómo debería verse un patrón que aún no está resuelto, para eliminar código sin uso no
-  relacionado ni para normalizar clases de Tailwind.
+  Consolida en un solo lugar una decisión visual o funcional ya resuelta que está repetida o
+  divergente, sin rediseñar. Úsala cuando el mismo patrón está copiado en varias pantallas o un
+  componente compartido acumuló flags de página. Dispara con "esto está copiado en tres
+  pantallas" o "hagamos un componente común". Para diseñar el patrón, interface-craft; para
+  clases, tailwind-hygiene.
 ---
 
 # Component Architecture
@@ -62,6 +56,19 @@ entero**: se abre la sección del patrón que tienes delante.
 
 ---
 
+## Cuándo usarla
+
+- El mismo patrón está **implementado de varias formas** distintas.
+- Corregir un detalle **obliga a tocar seis archivos**.
+- Una pantalla **reimplementó localmente** un componente que el producto ya tiene.
+- Un componente compartido **acumuló flags de páginas** concretas (`isDashboard`,
+  `showExtraBorder`).
+- Hay dialogs, tablas o formularios **hechos a mano** sobre un proyecto que ya usa primitives.
+- Una pantalla se volvió ilegible por **microcomponentes** que solo reenvían props.
+
+Frases que la activan: "esto está copiado en tres pantallas", "hagamos un componente común",
+"cada card se ve distinta", "ya tenemos un EmptyState", "este Card tiene diez booleanos".
+
 ## Consolidar o decidir primero
 
 Esta skill consolida una decisión **ya resuelta**. No decide cómo debería verse un componente que
@@ -100,20 +107,10 @@ sobre una base indecisa.
 
 ## Convivencia con skills de craft externas
 
-El agente que ejecuta esta skill suele tener además skills externas de **criterio y oficio
-visual**. `impeccable` es la habitual; hay equivalentes. No compiten con esta skill: están a
-otra altura.
-
-```text
-esta skill       decide el alcance, qué se preserva, qué se valida y cómo se entrega
-craft externo    aporta criterio visual dentro de ese alcance
-```
-
-Sin esa distinción, las dos reclaman el flujo y gana la que tenga la descripción más ancha.
-Ahí el proceso se improvisa: el alcance crece, la entrega cambia de formato y lo que estaba
-congelado deja de estarlo.
-
-**Cuando las dos están activas:**
+Junto a esta skill suele haber skills externas de criterio visual —`impeccable` es la habitual—.
+Están a otra altura: **esta skill decide alcance, qué se preserva, qué se valida y cómo se
+entrega; el craft externo aporta criterio dentro de ese alcance.** Sin esa distinción gana la
+descripción más ancha y el proceso se improvisa. Cuando las dos están activas:
 
 - **El proceso es de esta skill.** Alcance, frontera, qué se congela, qué se valida y el formato
   de entrega salen de aquí. La skill externa aporta criterio dentro de ese marco; no redefine el
@@ -128,8 +125,7 @@ congelado deja de estarlo.
   se unifica: se preserva la decisión visual vigente. Si esa decisión todavía no está tomada, eso
   es `interface-craft` o `design-directions`.
 
-Las bibliotecas de componentes —`shadcn` y similares— no entran en este cálculo: son herramientas
-del proyecto, no skills que reclamen el flujo.
+Las bibliotecas de componentes (`shadcn` y similares) son herramientas del proyecto, no skills.
 
 ---
 

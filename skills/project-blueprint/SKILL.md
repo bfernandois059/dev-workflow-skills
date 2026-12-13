@@ -1,6 +1,11 @@
 ---
 name: project-blueprint
-description: Diseña el blueprint técnico, funcional y de decisiones de un proyecto digital antes de implementar, o resuelve decisiones arquitectónicas específicas. Opera en modo Greenfield, Retrofit o Decision Patch. Clasifica el proyecto, recomienda el stack mínimo suficiente, resuelve arquitectura, datos, seguridad, operación y entrega bajo el principio de que la completitud de decisiones manda sobre la cantidad de documentos. Cuando el producto tiene usuarios, declara el modelo de acceso y registro como decisión explícita y auditable. No construye el producto ni inventa requisitos.
+description: >-
+  Diseña el blueprint técnico, funcional y de decisiones de un proyecto antes de implementar
+  (Greenfield o Retrofit) o resuelve una decisión arquitectónica puntual (Decision Patch): stack
+  mínimo suficiente, datos, seguridad, operación, entrega y modelo de acceso. Úsala al iniciar o
+  reordenar un proyecto y ante una decisión de arquitectura. No construye el producto ni inventa
+  requisitos.
 ---
 
 # Project Blueprint

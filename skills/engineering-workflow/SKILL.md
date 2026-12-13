@@ -1,6 +1,11 @@
 ---
 name: engineering-workflow
-description: Ejecuta cambios de desarrollo de forma controlada y trazable en repositorios Git. Úsala obligatoriamente cuando el usuario la nombre, el repositorio la exija o la tarea implemente comportamiento, requiera Pull Request o merge, afecte varios archivos, datos, permisos, autenticación, pagos, documentos formales, dependencias, infraestructura o flujos operacionales. También cuando el cambio amplía la superficie alcanzable del producto —una tabla, un endpoint, una ruta pública, un bucket o un webhook nuevo— o depende de configuración aplicada en la consola de un servicio externo, que no aparece en el diff. Permite una ruta rápida para cambios LOW. Déjala a criterio de la IA para documentación, copy o ajustes locales triviales y reversibles. No la uses por defecto para consultas conceptuales, explicaciones, comandos aislados ni investigación o diagnóstico sin modificaciones.
+description: >-
+  Ejecuta cambios de desarrollo controlados y trazables en Git —branch, validación,
+  documentación y Pull Request— con profundidad según el riesgo. Obligatoria cuando el usuario
+  la nombra, el repositorio la exige o el cambio toca comportamiento, varios archivos, datos,
+  permisos, auth, pagos, dependencias, infraestructura o superficie alcanzable. Opcional en
+  cambios triviales; no para consultas ni diagnóstico sin cambios.
 ---
 
 # Engineering Workflow
