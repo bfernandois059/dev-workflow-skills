@@ -9,7 +9,7 @@ Los cambios relevantes de las skills se registran en este archivo.
 El agente lee todas las descripciones al iniciar cada sesión, y cuando no caben las corta. Con
 descripciones de entre 900 y 1.600 caracteres, algunas quedaban reducidas a su primera palabra:
 `component-architecture` aparecía solo como "Detecta…", sin decir cuándo usarla. Además, al
-cargarse, las skills más pesadas ocupaban entre 31 y 40 mil caracteres, y como las visuales se
+cargarse, las skills más pesadas ocupaban entre 29 y 40 mil caracteres, y como las visuales se
 derivan entre sí, una sola tarea podía sumar dos o tres.
 
 #### Changed
@@ -18,7 +18,7 @@ derivan entre sí, una sola tarea podía sumar dos o tres.
   frases que la activan y los límites solo con el nombre de la otra skill. Las listas completas de
   "dispara con" y "no la uses para" pasan al cuerpo, a `## Cuándo usarla` o a la sección
   equivalente que ya existía. Ninguna regla de activación se perdió: cambió de lugar.
-- **Las cuatro skills más pesadas mueven su desarrollo a `references/`**, que la skill abre solo
+- **Las siete skills más pesadas mueven su desarrollo a `references/`**, que la skill abre solo
   cuando la tarea lo necesita. El `SKILL.md` conserva el encabezado de cada sección movida con un
   resumen operativo y el enlace; el texto original pasa sin cambios a la referencia.
   - `marcozen` 40,2k → 32,3k: remediación de la Fase 2, listas de controles de pre-producción
@@ -30,6 +30,15 @@ derivan entre sí, una sola tarea podía sumar dos o tres.
     `references/audit-practices.md`.
   - `adaptive-layout` 31,2k → 23,9k: qué sobrevive, continuidad de estado, viewport y contenedor,
     tablas, navegación, media y herramientas, en `references/adaptive-decisions.md`.
+  - `component-architecture` 30,3k → 24,5k: reutilización, variantes y composición, lógica,
+    estado y dependencias, y migración por consumidor, en
+    `references/consolidation-practices.md`.
+  - `engineering-workflow` 30,5k → 26,2k: estrategia de capacidad, tareas en paralelo y las
+    reglas por dominio sensible (datos, auth, superficie, configuración externa, emails, PDFs),
+    en `references/workflow-details.md`.
+  - `project-blueprint` 30,1k → 23,3k: normalización de blueprint heredado, dominios y
+    principios de decisión, páginas de sistema y criterios de cada artefacto, en
+    `references/blueprint-details.md`. El modelo de acceso y registro se queda en el `SKILL.md`.
 - `## Convivencia con skills de craft externas` se acorta en las ocho skills que la llevan: la
   introducción pasa a un párrafo y las reglas se mantienen completas.
 - `docs/visual-skills-architecture.md` suma la regla de autoría de la `description` (300–400

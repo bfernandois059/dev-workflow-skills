@@ -634,8 +634,8 @@ Implementado:
   patrones por área en `references/adaptive-patterns.md`, sus criterios de decisión en
   `references/adaptive-decisions.md` y sus evals.
 - `component-architecture` — consolidación de una decisión ya resuelta en una responsabilidad
-  compartida, con su criterio por tipo de patrón en `references/component-boundaries.md` y sus
-  evals.
+  compartida, con su criterio por tipo de patrón en `references/component-boundaries.md`, el
+  desarrollo de sus prácticas en `references/consolidation-practices.md` y sus evals.
 - `tailwind-hygiene` — normalización del uso de Tailwind con equivalencia demostrada, con su
   criterio por tipo de clase y configuración en `references/tailwind-normalization.md` y sus
   evals.
