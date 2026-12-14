@@ -2,6 +2,34 @@
 
 Los cambios relevantes de las skills se registran en este archivo.
 
+## [0.11.0] - 2026-12-14
+
+### `measurement-tracking`: un flujo directo, sin infraestructura de prueba
+
+Cada instalación terminaba con algo de más: un subdominio, un proyecto aparte en Vercel, un
+marco aislado o una propiedad "de prueba". La skill se contradecía: pedía validar en vista previa
+contra un despliegue de prueba y en DebugView, y a la vez prohibía que ese tráfico llegara a la
+propiedad real. Cada agente resolvía la contradicción inventando una arquitectura. Además, el
+aviso de cookies y la política de privacidad quedaban fuera, y la tarea se trataba como de
+riesgo alto.
+
+#### Changed
+
+- **`measurement-tracking` `0.1.1` → `0.2.0`**: el `SKILL.md` pasa a un flujo de siete pasos
+  —inventario, una ronda de preguntas, mapa de eventos, código, contenedor, verificación y
+  publicación— con una tabla de decisiones por defecto y una lista de lo que no se hace
+  (subdominios, proyectos o propiedades de prueba, marcos aislados, cambios al backend).
+- **Verificación en local** con la vista previa de GTM sobre el contenedor real. Unas pocas
+  visitas de prueba son aceptables; GTM no carga en previews porque su variable solo existe en
+  producción.
+- **El aviso de cookies mínimo y la política de privacidad** son parte del entregable.
+- **Una confirmación al final** para desplegar y publicar el contenedor, en vez de dejarlo
+  siempre sin publicar.
+- **El dataLayer usa los nombres recomendados de GA4** y las vistas de página las emite cada
+  plataforma; el sitio ya no publica `page_view` por defecto.
+- Las referencias se alinean con el flujo y se agrega una evaluación para el caso de un sitio con
+  contenedor y propiedad ya existentes.
+
 ## [0.10.0] - 2026-12-13
 
 ### Descripciones cortas y cuerpos más livianos

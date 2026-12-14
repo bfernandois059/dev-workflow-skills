@@ -66,7 +66,7 @@ revocar.
 
 | Origen | Cómo se trata |
 |---|---|
-| Parámetros `utm_*` con valores administrados por el equipo | Se conservan en la URL saneada; son la fuente principal de atribución |
+| Parámetros `utm_*` con valores administrados por el equipo | Los lee la etiqueta de Google de la URL; son la fuente principal de atribución |
 | Identificadores de clic de Google (`gclid`, `gbraid`, `wbraid`) | Los procesa la etiqueta de Google bajo los estados de publicidad; no se copian a eventos propios |
 | Identificador de clic de Meta (`fbclid`) | Lo procesa el pixel bajo su consentimiento; no se reenvía en otros eventos |
 | Cualquier otro parámetro de la URL | Fuera, salvo que esté en la lista permitida |
@@ -76,9 +76,36 @@ categoría que el aviso no tiene, una base legal que el proyecto no declaró—,
 la limitación concreta y qué haría falta. **No se habilita sin condición ni se elimina toda la
 medición de enlaces publicitarios** para esquivar la decisión.
 
+## Aviso de cookies mínimo
+
+Si el sitio no tiene aviso, se crea uno con el estilo del sitio, sin rediseñar nada:
+
+- Banner inferior con *Aceptar todo*, *Rechazar* y *Configurar*; *Configurar* muestra dos
+  interruptores: Analítica y Marketing. Rechazar es tan visible como aceptar.
+- La decisión se guarda en `localStorage` y, en la visita siguiente, se publica como `consent
+  update` justo después del estado por defecto, antes de que GTM dispare etiquetas.
+- Un enlace "Preferencias de cookies" en el footer reabre el panel.
+- Accesible por teclado; no bloquea la navegación.
+
+Si ya existe un aviso o una plataforma de consentimiento (CMP), se conecta; no se reemplaza.
+
+## Política de privacidad
+
+Se actualiza la página existente —o se agrega una sección si no hay— con:
+
+- Qué herramientas se usan: Google Tag Manager, Google Analytics 4, Google Ads, Meta Pixel (solo
+  las instaladas).
+- Para qué: medir el uso del sitio (Analítica) y medir y mejorar anuncios (Marketing).
+- Que se activan solo con autorización, por categoría, y cómo cambiar la decisión (el enlace
+  del footer).
+- Que esos proveedores pueden tratar datos fuera del país, con enlace a sus políticas.
+
+Se usan el nombre y el contacto del responsable que ya aparecen en el sitio. No se inventan
+datos legales ni plazos; si faltan, quedan en Acciones pendientes.
+
 ## Entornos
 
-Desarrollo, previews y dominios de revisión **no envían a las propiedades definitivas**. El
-interruptor de entorno desactiva GTM fuera de producción, o el contenedor usa un entorno de GTM
-distinto. Además, en GA4 conviene declarar el tráfico interno o de desarrollo como filtro; es
-una segunda barrera, no la primera.
+GTM carga solo en producción: la variable de entorno con el ID existe solo ahí. Previews y
+staging no cargan GTM, y eso basta. Para verificar, se corre el sitio en local con la variable
+y se usa la vista previa de GTM sobre el contenedor real; las pocas visitas de prueba son
+aceptables. **No se crean propiedades, contenedores, subdominios ni proyectos de prueba.**

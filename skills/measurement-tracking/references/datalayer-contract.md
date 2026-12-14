@@ -7,9 +7,10 @@ Qué publica el sitio, con qué forma y qué nunca publica. Lo que ya está en
 
 ## Principios
 
-- **Eventos de negocio, no de proveedor.** El evento dice qué pasó en el producto:
-  `lead_submitted`, `quote_item_added`, `search_performed`. No `fb_lead` ni `ga_generate_lead`.
-  Cómo se llama ese evento en cada plataforma lo decide el contenedor.
+- **Nombres recomendados de GA4 por defecto.** `generate_lead`, `contact`, `file_download`,
+  `view_item`, `add_to_cart`, `begin_checkout`, `purchase`. Así el evento de GA4 no necesita
+  traducción y el contenedor solo mapea a Meta y Google Ads. Nunca nombres de otra plataforma
+  (`fb_lead`, `Lead`) en el dataLayer.
 - **Reutilizar los nombres que ya existen.** Si el sitio o la propiedad de GA4 ya usan un nombre
   —en especial uno marcado como evento clave, como `generate_lead`—, se conserva. Renombrar
   rompe la continuidad del histórico y de las conversiones importadas.
@@ -24,7 +25,7 @@ Qué publica el sitio, con qué forma y qué nunca publica. Lo que ya está en
 ```js
 window.dataLayer = window.dataLayer || [];
 window.dataLayer.push({
-  event: 'lead_submitted',
+  event: 'generate_lead',
   lead_type: 'quote',
   items_count: 3,
   value: 1250000,
@@ -42,37 +43,32 @@ window.dataLayer.push({
 ## Vistas de página
 
 La causa más frecuente de vistas duplicadas es que **más de una fuente** emite la misma vista.
+Por defecto, **cada plataforma emite la suya y el sitio no publica `page_view`**:
+
+- GA4: la etiqueta de Google envía la vista al cargar y la medición mejorada cuenta los cambios
+  del historial (navegación del lado del cliente).
+- Meta: la etiqueta base del pixel envía `PageView` una vez; el pixel cuenta solo los cambios
+  del historial.
+- No se agregan activadores de "Cambio de historial" en GTM para estas etiquetas: duplicarían.
+
+Si el sitio ya publica su propio `page_view`, entonces se apaga la vista automática de la
+etiqueta de Google y la medición mejorada por historial. Lo que importa es **una fuente por
+herramienta**, comprobada en la vista previa de GTM. Fuentes a revisar cuando hay duplicados:
 
 | Fuente posible | Dónde se controla |
 |---|---|
 | Etiqueta de Google que envía `page_view` al cargar | Configuración de la etiqueta en GTM |
-| Medición mejorada de GA4 —"cambios de página basados en eventos del historial"— | Flujo de datos web en la consola de GA4 |
+| Medición mejorada de GA4 —"cambios de página basados en eventos del historial"— | Flujo de datos web en GA4 |
 | Un evento explícito del sitio en cada navegación | Código del sitio |
-| Pixel de Meta que emite `PageView` por sí solo al cambiar el historial | Configuración del pixel o de la etiqueta en GTM |
-| Plugin del CMS o integración del hosting | Plataforma |
-
-**Elige una fuente por herramienta y apaga las demás.** En una aplicación con navegación del
-lado del cliente (Next, Astro con transiciones, SPA), la opción más controlable suele ser:
-
-- el sitio publica `page_view` una vez en la carga y una vez por navegación efectiva —no por
-  cada render, ni por cambios de query que no cambian la página—, con una ruta ya saneada;
-- la etiqueta de Google no envía su vista automática;
-- la medición mejorada no cuenta cambios del historial;
-- el pixel no cuenta `pushState` por su cuenta.
-
-Cualquier combinación es válida si deja **exactamente una** vista por navegación y se comprueba
-en DebugView y Test Events. Lo que no es válido es elegir sin mirar la consola: un sitio puede
-tener el código correcto y seguir duplicando por un ajuste de GA4.
+| Pixel de Meta que cuenta `pushState` | Pixel o etiqueta en GTM |
+| `gtag` directo, plugin del CMS o integración del hosting | Código o plataforma |
 
 ## Páginas privadas y URLs
 
-- Las rutas privadas —administración, cotizaciones o pedidos accesibles por token, comprobantes,
-  solicitudes de datos personales— **no publican vistas ni eventos**, también durante la
-  navegación del lado del cliente: salir de una página pública hacia una privada no puede
-  arrastrar el listener.
-- La URL que se publica (`page_location`, `page_path`) se sanea: se eliminan tokens,
-  identificadores privados y parámetros que no estén en una lista permitida. Los parámetros de
-  campaña permitidos se conservan.
+- Las rutas privadas —administración, cotizaciones o pedidos accesibles por token, comprobantes—
+  usan un layout que **no carga GTM**. Es la forma más simple de que no se midan.
+- No se publican URLs con tokens o datos personales en el dataLayer. En GA4 se activa la
+  redacción de emails y de parámetros de consulta en el flujo de datos.
 - El título de página no se publica si puede contener datos de la persona.
 
 ## Qué nunca se publica
@@ -90,8 +86,7 @@ conserva:
 
 | Evento del dataLayer | Cuándo se publica | Parámetros | GA4 | Meta | Google Ads |
 |---|---|---|---|---|---|
-| `page_view` | Carga y navegación efectiva | `page_location` saneada | `page_view` | `PageView` | — |
-| `lead_submitted` | El servidor confirmó el registro | `lead_type`, `items_count`, `value`, `currency` | `generate_lead` (clave) | `Lead` | Conversión de lead |
+| `generate_lead` | El servidor confirmó el registro | `lead_type`, `items_count`, `value`, `currency` | `generate_lead` (clave) | `Lead` | Conversión de lead |
 
 Los nombres de la tabla son un ejemplo de forma, no una lista para copiar: el mapa sale del
 producto y de lo que ya se mide.

@@ -84,9 +84,9 @@ Diseña, rediseña e implementa una interfaz concreta —pantalla, sección, flu
 
 Audita, poda y gobierna repositorios web, e-commerce y apps con evidencia y no con checklists: salud, seguridad, preparación para producción, dependencias, ramas, documentación y SEO/AEO, incluidos la consola del proveedor y el despliegue. Úsala al recibir un repositorio, antes de producción o de integrar pagos/auth, y en mantenimientos. Solo lectura salvo autorización. Para código muerto, tech-cleanup.
 
-## `measurement-tracking` · v0.1.1
+## `measurement-tracking` · v0.2.0
 
-Integra, audita y corrige la medición —GA4, Meta Pixel, Google Ads— con un dataLayer y Google Tag Manager, y el consentimiento como condición. Úsala para instalar medición, sumar una conversión, migrar gtag/fbq directos a GTM o diagnosticar vistas duplicadas. Dispara con "integra Google Analytics" o "agrega el pixel de Meta". No analiza datos, no diseña campañas ni hace server-side salvo pedido.
+Instala, audita y corrige la medición —GA4, Meta Pixel, Google Ads— con un dataLayer y Google Tag Manager, con aviso de cookies y política de privacidad al día. Úsala para instalar medición, sumar una conversión, migrar gtag/fbq directos a GTM o diagnosticar vistas duplicadas. Dispara con "integra Google Analytics" o "agrega el pixel de Meta". No analiza datos ni diseña campañas.
 
 ## `project-blueprint` · v2.2.1
 
