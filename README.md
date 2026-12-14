@@ -306,7 +306,7 @@ Después de regenerar, volver a copiar el catálogo a la carpeta del chat: esa c
 #### [measurement-tracking](skills/measurement-tracking/SKILL.md) — medición con dataLayer y Tag Manager
 * **Problema que resuelve**: Evita que la medición se instale como una suma de snippets por proveedor. El sitio publica eventos de negocio en un dataLayer y Google Tag Manager decide qué plataforma recibe qué, con el consentimiento como condición.
 * **Cuándo usarla**: Al integrar GA4, Meta Pixel, Google Ads u otra etiqueta; al agregar una conversión; al auditar una medición instalada directa o en paralelo a GTM; al diagnosticar vistas o conversiones duplicadas; al migrar a GTM.
-* **Frontera principal**: Audita antes de corregir y migra sin dos emisores activos. La configuración del contenedor es parte del entregable: se prepara, se valida en vista previa y se exporta, pero no se publica sin coordinación. No inventa identificadores, no envía datos personales a plataformas y no declara verificado lo que no comprobó en el navegador. No analiza datos ni diseña campañas.
+* **Frontera principal**: Un flujo de siete pasos que termina en una instalación publicada: GTM solo en producción, etiquetas dentro del contenedor real, aviso de cookies y política de privacidad al día. Verifica en local con la vista previa de GTM y pide una sola confirmación para publicar. No crea subdominios, proyectos ni propiedades de prueba, no inventa identificadores y no envía datos personales a plataformas. No analiza datos ni diseña campañas.
 
 ### Familia visual
 
@@ -386,7 +386,7 @@ Después de regenerar, volver a copiar el catálogo a la carpeta del chat: esa c
 | `ux-audit` | `0.4.1` | `skills/ux-audit/VERSION` | `ux-audit-v0.4.1` |
 | `marcozen` | `2.5.1` | `skills/marcozen/VERSION` | `marcozen-v2.5.1` |
 | `tech-cleanup` | `2.0.1` | `skills/tech-cleanup/VERSION` | `tech-cleanup-v2.0.1` |
-| `measurement-tracking` | `0.1.1` | `skills/measurement-tracking/VERSION` | `measurement-tracking-v0.1.1` |
+| `measurement-tracking` | `0.2.0` | `skills/measurement-tracking/VERSION` | `measurement-tracking-v0.2.0` |
 
 Consultar una versión instalada y compararla con el repositorio canónico:
 

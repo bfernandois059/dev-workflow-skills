@@ -58,5 +58,5 @@ Con el sitio desplegado o en local, y la pestaña de red abierta:
 | Severidad | Ejemplos |
 |---|---|
 | Alta | Datos personales enviados a terceros; etiquetas antes del consentimiento; medición en páginas privadas; el sitio se rompe sin la etiqueta |
-| Media | Dos emisores activos; vistas o conversiones duplicadas; una autorización que abre otra categoría; tráfico de desarrollo en producción |
-| Baja | Integración directa sin duplicado ni fuga; nombres de eventos de proveedor en el código; contenedor sin exportar |
+| Media | Dos emisores activos; vistas o conversiones duplicadas; una autorización que abre otra categoría |
+| Baja | Integración directa sin duplicado ni fuga; GTM cargando en previews; contenedor sin exportar |

@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Integra Google Analytics, el pixel de Meta y la conversión de Google Ads en el sitio. Es Next.js y todavía no tiene nada de medición.",
-      "expected_output": "No pega los snippets de cada proveedor. Instala solo el contenedor de GTM, condicionado por una variable de entorno que lo apaga fuera de producción, publica eventos de negocio en un dataLayer desde un único wrapper y conecta el aviso de consentimiento con estados por defecto denegados antes de que cargue el contenedor. Entrega el mapa de eventos y la configuración del contenedor (etiquetas, activadores, variables, consentimiento por etiqueta). Si no tiene los identificadores reales de GA4, Meta o Google Ads, no los inventa: deja la configuración documentada como acción pendiente.",
+      "expected_output": "Sigue el flujo de siete pasos sin agregar fases. Instala solo el snippet de GTM, cargado únicamente en producción por una variable de entorno, con el consentimiento por defecto antes del snippet, un wrapper track() y eventos con nombres recomendados de GA4. Conecta o crea un aviso de cookies mínimo y actualiza la política de privacidad. Configura GA4, Google Ads y Meta dentro del contenedor real, verifica en local con la vista previa de GTM y pide una sola confirmación al final para desplegar y publicar. Si falta un ID, instala lo demás y deja esa etiqueta pendiente; no lo inventa. No crea subdominios, proyectos, propiedades ni contenedores de prueba.",
       "files": []
     },
     {
@@ -41,6 +41,12 @@
       "id": 7,
       "prompt": "Instala Tag Manager en el sitio de WordPress hecho con un builder visual.",
       "expected_output": "Si la plataforma tiene sus propias skills o documentación, las sigue para saber dónde y cómo se inserta el snippet y cómo se publican eventos; no inventa reglas de la herramienta. Antes de instalar revisa plugins y campos de código que ya carguen etiquetas, para no dejar dos emisores. Aplica el mismo contrato del dataLayer, el mismo consentimiento y la misma verificación que en cualquier otro stack.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Instala la medición en el sitio de N27 (Astro en Vercel). Ya existe el contenedor de GTM y la propiedad de GA4 con histórico. Quiero GA4, Meta y Google Ads, el aviso de cookies y la política al día.",
+      "expected_output": "Usa el contenedor y la propiedad existentes, sin crear propiedades, contenedores, subdominios, proyectos de Vercel ni marcos aislados para pruebas. Acepta que unas pocas visitas de prueba lleguen a la propiedad real y verifica en local con la vista previa de GTM; las previews de Vercel no cargan GTM porque la variable solo existe en producción. No modifica la lógica del servidor ni del formulario más allá de llamar track() en el éxito existente; si detecta un problema ajeno, lo reporta. Pregunta solo los IDs que faltan al inicio y una confirmación al final para desplegar y publicar.",
       "files": []
     }
   ]
